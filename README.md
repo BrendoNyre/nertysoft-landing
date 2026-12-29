@@ -1,35 +1,25 @@
-# NertySoft — Landing Page & Plataforma
+# NertySoft: site institucional
 
-> Landing page institucional da **NertySoft**, focada em serviços de desenvolvimento de software sob medida, plataformas web, automações com IA e visão computacional (LPR).
+Site estático (HTML, CSS e JavaScript, sem etapa de build), servido por Nginx no Docker.
 
-## 🚀 Tecnologias
-
-- **HTML5 & Tailwind CSS**
-- **Lucide Icons**
-- **Docker & Docker Compose**
-- **Nginx (Alpine)**
-
-## 📦 Como rodar localmente com Docker
+## Rodar
 
 ```bash
 docker compose up -d
 ```
 
-Acesse em `http://localhost:8081`.
+Abre em `http://localhost:8081`. Produção: `nertsoft.nerty.com.br`.
 
-## 🌐 Produção
+## Trocar o WhatsApp
 
-- **Subdomínio:** `nertsoft.nerty.com.br`
-- **Ambiente:** Servidor Nginx Reverse Proxy com Docker Compose.
+No fim do `index.html`, preencha `const WHATSAPP` com 55 + DDD + número, só dígitos.
 
-## 🎬 Adicionando fotos e vídeos reais dos cases
+## Pastas
 
-A seção "Projetos Reais" (`#cases`) já vem com a estrutura pronta para receber
-mídia real — veja `assets/cases/README.md` para a convenção de nomes de arquivo.
-Basta salvar os arquivos na pasta do case correspondente (`lpr/`, `erp-oficina/`,
-`agendamento/` ou `pdv/`); o site detecta e exibe automaticamente, sem alterar código.
+- `assets/marca`: logo NertySoft em SVG
+- `assets/v2`: cenas 3D (three.js 0.170, licença MIT). `nerty.js` é a janela da página inicial; `sala.js`, `pele.js` e `cozinha.js` são os modelos
+- `assets/telas`: telas reais dos sistemas, com dados de exemplo
+- `assets/modelos`: modelos de site com empresas fictícias
+- `assets/fontes`: Plus Jakarta Sans (licença OFL)
 
-## ⚠️ Antes de publicar
-
-- Troque o número de WhatsApp placeholder em `index.html` (variável `SEU_WHATSAPP`, `const SEU_WHATSAPP = "5500000000000"`) pelo número real da NertySoft.
-- Preencha o campo "Cliente" de cada case (ou deixe como "Confidencial" quando houver NDA).
+Arquivos de `assets` ficam 6 meses em cache. Ao mudar um arquivo de `assets`, use um nome novo (ou crie a pasta `v3`).

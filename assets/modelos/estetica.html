@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clínica Lúmina: estética em Jaraguá do Sul</title>
+<meta name="description" content="Modelo de site para clínica de estética.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../marca/simbolo.svg">
+<link rel="stylesheet" href="../v2/modelo.css">
+<script type="importmap">{"imports":{"three":"../v2/three.module.min.js"}}</script>
+<style>
+@font-face{font-family:'Ysabeau';src:url(../fontes/ysabeau-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--titulo:'Ysabeau',sans-serif;--corpo:'Ysabeau',sans-serif;--tinta:#4a1838;--fundo:#fff7fa;--acao:#4a1838;--acaotxt:#fff;--foco:#3f7a32;--linha:#e2bccd;--raio:99px;--raiop:30px;--amb:#ffd6e1;--forte:#4a1838;--fortetxt:#fff}
+body{font-size:20px;font-weight:450}h1,h2,h3{font-weight:600}h1{font-size:clamp(50px,7.4vw,112px);line-height:.94}.marca{font-size:28px}.bt{font-size:19px}.real .bt{background:#ffd6e1;color:#4a1838}
+@media(min-width:901px){.painel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,3fr);gap:10px 40px;align-items:center}.painel .ops{margin:0}.painel .m{min-height:0!important}}.ops{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.ops button{min-height:46px;padding:8px 18px;border-radius:99px;border:1.5px solid #d49ab2;background:#fff;color:#4a1838;font:650 18px/1.1 var(--corpo);cursor:pointer}.ops button[aria-pressed=true]{background:#3f7a32;border-color:#3f7a32;color:#fff}
+.painel h3{font-size:30px}.painel p{margin-top:6px}.painel small{display:block;font-size:16px;margin-top:10px;opacity:.85}.painel .m{min-height:5.6em}
+.tr{margin-top:60px;padding:0;list-style:none}.tr li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 90px;gap:20px 40px;align-items:center;padding:34px 0;border-top:1.5px solid var(--linha);transition:padding .4s,background .4s;border-radius:0}.tr li:last-child{border-bottom:1.5px solid var(--linha)}
+.tr h3{font-size:clamp(38px,5vw,72px);line-height:1}.tr i{justify-self:end;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#f6a9c1 45%,#c75683);transition:transform .7s cubic-bezier(.2,.9,.2,1)}.tr li:nth-child(2) i{background:radial-gradient(circle at 32% 28%,#fff,#ffd894 45%,#dd9a35)}.tr li:nth-child(3) i{background:radial-gradient(circle at 32% 28%,#fff,#a9d597 45%,#3f7a32)}.tr li:nth-child(4) i{background:radial-gradient(circle at 32% 28%,#fff,#cdb3f0 45%,#7750b5)}
+@media(hover:hover){.tr li:hover{padding-left:28px}.tr li:hover i{transform:scale(1.5) translateX(-14px)}}
+.vis{background:#dcebd0}.vis ol{list-style:none;padding:0;margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:n}.vis li{counter-increment:n;background:#fff;border-radius:40px;padding:36px 34px 44px}.vis li:nth-child(2){margin-top:48px}.vis li:nth-child(3){margin-top:96px}.vis li::before{content:counter(n);display:block;font:500 110px/.9 var(--titulo);color:#3f7a32;margin-bottom:26px}.vis p{margin-top:10px}
+@media(max-width:900px){.tr li{grid-template-columns:minmax(0,1fr) 64px}.tr li p{grid-row:2;grid-column:1/-1}.tr i{width:56px;height:56px}.vis ol{grid-template-columns:minmax(0,1fr)}.vis li:nth-child(n){margin-top:0}}
+</style>
+</head>
+<body>
+<div class="aviso">Modelo demonstrativo da NertySoft. Empresa fictícia. <a href="../../index.html#orcamento">Quero um assim</a></div>
+<main>
+<section class="hero">
+  <div class="env topo" style="left:0;right:0"><a class="marca" href="#">Clínica Lúmina</a><button class="bt" type="button" data-zap="Olá! Vim pelo site e quero agendar uma avaliação.">WhatsApp</button></div>
+  <div class="quadro"><canvas id="cena" role="img" aria-label="Bloco de pele em 3D com quatro camadas que se separam conforme o tratamento escolhido."></canvas><img class="poster" src="../telas/3d-estetica.webp" alt=""></div>
+  <div class="sobre"><div class="env"><div class="txt"><h1>Cuidado na camada certa</h1><p>Clínica de estética em Jaraguá do Sul. Todo tratamento começa por entender o que a sua pele precisa.</p><button class="bt" type="button" data-zap="Olá! Vim pelo site e quero agendar uma avaliação.">Agendar avaliação</button></div>
+  <div class="painel"><div class="ops" role="group" aria-label="Escolha um tratamento"><button type="button" aria-pressed="false">Limpeza de pele</button><button type="button" aria-pressed="false">Peeling</button><button type="button" aria-pressed="false">Microagulhamento</button><button type="button" aria-pressed="false">Bioestimulador</button></div><div class="m" aria-live="polite"><h3 id="eh"></h3><p id="ep"></p></div><small>Desenho ilustrativo. A indicação depende da avaliação.</small></div></div></div>
+</section>
+<section class="sec env"><h2 class="sobe">Para cada parte de você</h2><ul class="tr"><li class="sobe"><h3>Rosto</h3><p>Limpeza de pele, peeling, microagulhamento e bioestimuladores.</p><i></i></li><li class="sobe"><h3>Corpo</h3><p>Drenagem, massagem modeladora e cuidados para firmeza da pele.</p><i></i></li><li class="sobe"><h3>Laser</h3><p>Depilação em sessões planejadas conforme o tipo de pele e de pelo.</p><i></i></li><li class="sobe"><h3>Bem-estar</h3><p>Massagem relaxante e rituais para desacelerar.</p><i></i></li></ul></section>
+<section class="sec vis"><div class="env"><h2 class="sobe">Como é a primeira visita</h2><ol><li class="sobe"><h3>Conversa</h3><p>Você conta o que incomoda, o que já fez e o que espera.</p></li><li class="sobe" style="--k:1"><h3>Avaliação</h3><p>A profissional examina a pele e verifica se há contraindicação.</p></li><li class="sobe" style="--k:2"><h3>Plano</h3><p>Você recebe a indicação, o número de sessões e o valor. Decide com calma.</p></li></ol></div></section><div style="height:clamp(72px,10vw,150px)"></div>
+<section class="env"><div class="real sobe"><h2>O resultado das suas clientes aparece aqui</h2><p>No site da sua empresa, aqui entram as fotos dos seus trabalhos e as avaliações que seus clientes deixaram no Google.</p><a class="bt" href="../../index.html#orcamento">Quero um site assim</a></div></section>
+<section class="sec env faq"><h2 class="sobe">Dúvidas comuns</h2><div><details><summary>Preciso fazer avaliação antes?</summary><p>Sim. É nela que a profissional confirma o que é indicado para a sua pele.</p></details><details><summary>Posso fazer tratamento na gravidez?</summary><p>Alguns procedimentos não são indicados. Avise na conversa para receber a orientação certa.</p></details><details><summary>Como remarco um horário?</summary><p>Pelo WhatsApp, com a antecedência combinada no agendamento.</p></details></div></section>
+</main>
+<footer><div class="env"><p class="marca">Clínica Lúmina</p><p>Jaraguá do Sul, SC<br>Segunda a sexta, 8h às 18h</p><p>Site modelo feito pela<br><a href="../../index.html">NertySoft</a></p></div></footer>
+<div class="balao" id="balao" role="status" hidden></div>
+<script src="../v2/modelo.js"></script>
+<script>
+{
+const TR=[["Age na superfície", "Remove cravos, oleosidade e células mortas. Indicada para manter a pele em dia."], ["Age na epiderme", "Renova a camada mais externa. Ajuda na textura e na uniformidade do tom."], ["Chega à derme", "Microperfurações estimulam a pele a produzir colágeno. Usado em marcas e textura."], ["Age na derme profunda", "Substância aplicada para estimular colágeno. O efeito aparece aos poucos."]],bs=[...document.querySelectorAll('.ops button')];const vai=i=>{bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));document.getElementById('eh').textContent=TR[i][0];document.getElementById('ep').textContent=TR[i][1];window.camada?.(i)};bs.forEach((b,i)=>b.onclick=()=>vai(i));vai(0);
+}
+</script>
+<script type="module" src="../v2/pele.js"></script>
+</body>
+</html>

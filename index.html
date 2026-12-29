@@ -1,888 +1,323 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0d12">
-  <title>NertySoft | Desenvolvimento de Software e Sistemas Sob Medida</title>
-  <meta name="description" content="NertySoft — desenvolvimento de sistemas de gestão, plataformas web e visão computacional sob medida. Projetos reais, entregues e em operação.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2331d6c4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>">
-
-  <!-- Limpeza proativa de Service Workers e Caches residuais de outros sistemas no mesmo domínio -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function(registrations) {
-        for (let r of registrations) { r.unregister(); }
-      });
-    }
-    if ('caches' in window) {
-      caches.keys().then(function(names) {
-        for (let name of names) { caches.delete(name); }
-      });
-    }
-  </script>
-
-  <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Inter"', 'sans-serif'],
-            heading: ['"Space Grotesk"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            nerty: {
-              bg: '#0a0d12',
-              surface: '#0e1319',
-              card: '#12181f',
-              cyan: '#31d6c4',
-              gray: '#94a3b8',
-              muted: '#64748b'
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    body {
-      background-color: #0a0d12;
-      background-image: radial-gradient(circle at 50% -10%, rgba(49, 214, 196, 0.08) 0%, transparent 45%);
-      color: #f1f5f9;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    #scroll-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
-      background: #31d6c4;
-      z-index: 100;
-      width: 0%;
-      transition: width 0.1s ease-out;
-    }
-
-    .glass-card {
-      background: #10151c;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.3s ease, transform 0.3s ease;
-    }
-
-    .glass-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(49, 214, 196, 0.06), transparent 40%);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-    }
-
-    .glass-card:hover::before { opacity: 1; }
-    .glass-card:hover { border-color: rgba(49, 214, 196, 0.35); }
-
-    .scroll-reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
-    .delay-100 { transition-delay: 80ms; }
-    .delay-200 { transition-delay: 160ms; }
-    .delay-300 { transition-delay: 240ms; }
-    .delay-400 { transition-delay: 320ms; }
-
-    /* Slot de mídia (foto/vídeo) do case: mostra placeholder até o arquivo real existir */
-    .media-slot .media-placeholder { display: none; }
-    .media-slot.is-empty .media-placeholder { display: flex; }
-    .media-slot img.real-media { transition: opacity 0.3s ease; }
-
-    #video-modal, #lightbox { backdrop-filter: blur(4px); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NertySoft: sites, sistemas e ferramentas sob medida</title>
+<meta name="description" content="Sites, sistemas sob medida e ferramentas que tiram trabalho repetido da rotina da sua empresa. Orçamento por projeto, em Jaraguá do Sul e online para todo o Brasil.">
+<meta name="theme-color" content="#174a86">
+<link rel="icon" type="image/svg+xml" href="assets/marca/simbolo.svg">
+<style>
+@font-face{font-family:Jakarta;src:url(assets/fontes/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--azul:#174a86;--vivo:#1f6fc4;--noite:#0e2a4e;--ceu:#d3e5f8;--tinta:#10233d;--cinza:#4a6079;--ambar:#fbab18;--linha:#c9d8e8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.6 Jakarta,system-ui,sans-serif;overflow-x:clip}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.1;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.015em;font-weight:750}
+a{color:var(--vivo)}
+img{display:block;max-width:100%;height:auto}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:14px;background:var(--ambar);color:var(--noite);font:750 17px/1.2 Jakarta,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.bt:hover{background:#ffbf49}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+.janela{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -24px rgb(6 24 50/.55)}
+.barra{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#123a6b}
+.barra i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--ambar)}
+.barra span{flex:1;padding:4px 16px;border-radius:99px;background:rgb(255 255 255/.18);color:#fff;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cel{width:min(100%,270px);border-radius:28px;border:7px solid #0b1f3a;overflow:hidden;background:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="modulepreload" href="assets/v2/three.module.min.js">
+<script type="importmap">{"imports":{"three":"./assets/v2/three.module.min.js"}}</script>
 </head>
-<body class="text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen flex flex-col">
+<body>
 
-  <div id="scroll-progress"></div>
+<style>
+header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--linha)}
+header .w{display:flex;align-items:center;gap:32px;min-height:72px}
+header img{width:176px}
+header nav{display:flex;gap:28px;margin-left:auto}
+header nav a{color:var(--tinta);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
+header nav a:hover{color:var(--vivo)}
+header .bt{min-height:44px;padding:8px 20px;font-size:16px}
+@media(max-width:860px){header nav{display:none}header .bt{margin-left:auto;white-space:nowrap;padding:8px 14px;font-size:15px}header .w{gap:14px}header img{width:138px}}
+</style>
+<header><div class="w">
+  <a href="#topo" aria-label="NertySoft, início"><img src="assets/marca/nertysoft-claro-sem-frase.svg" width="1301" height="360" alt="NertySoft"></a>
+  <nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="bt" href="#orcamento">Pedir orçamento</a>
+</div></header>
 
-  <!-- Header -->
-  <header id="main-header" class="sticky top-4 z-50 max-w-7xl mx-auto px-4 sm:px-6 w-full transition-all duration-300">
-    <div class="glass-card rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-xl shadow-black/40">
+<style>
+.jornada{height:460vh;position:relative}
+.fixa{position:sticky;top:72px;height:calc(100svh - 72px);min-height:560px;overflow:hidden;background:#cfe3f8}
+.fixa canvas,.fixa .poster{position:absolute;inset:0;width:100%;height:100%}
+.fixa canvas{opacity:0;transition:opacity .5s}.fixa canvas.pronto{opacity:1}
+.fixa .poster{display:none;object-fit:contain;object-position:right center}.sem3d .poster{display:block}.sem3d .fixa canvas{display:none}
+.passo{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;visibility:hidden}
+.passo:first-of-type{visibility:visible}
+.passo .w>*{pointer-events:auto;max-width:560px}
+.passo h1,.passo h2{font-size:clamp(40px,5.6vw,78px);line-height:1;letter-spacing:-.045em;font-weight:800;text-wrap:balance}
+.passo p{font-size:20px;line-height:1.5;margin:24px 0 0;max-width:27em}
+.passo.claro{color:#fff}
+.acoes{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:34px}
+.acoes a:not(.bt){color:inherit;font-weight:700;text-underline-offset:5px;padding:12px 0}
+.bt.esc{background:var(--noite);color:#fff}.bt.esc:hover{background:#1b4378}
+.trilho{position:absolute;right:28px;top:50%;margin-top:-76px;height:152px;width:16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.trilho i{width:6px;height:6px;margin:5px;border-radius:50%;background:currentColor;opacity:.45}
+.trilho b{position:absolute;top:0;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid currentColor}
+@media(max-width:900px){.fixa{min-height:600px}.passo{align-items:flex-end;padding-bottom:34px}.passo h1,.passo h2{font-size:clamp(34px,9.6vw,54px)}.passo p{font-size:17px;margin-top:14px}.acoes{margin-top:20px}.trilho{right:8px;top:30%}.jornada{height:420vh}}
+@media(max-height:640px) and (max-width:900px){.passo p{font-size:16px}}
+</style>
+<main id="topo">
+<section class="jornada" aria-label="Apresentação"><div class="fixa">
+  <canvas id="janela3d" role="img" aria-label="Janela 3D com a letra N da NertySoft, que se abre e mostra as camadas de um sistema"></canvas>
+  <img class="poster" src="assets/telas/janela-3d.webp" alt="" width="1000" height="1000">
+  <div class="passo"><div class="w"><h1>O software que falta na sua empresa</h1><p>Criamos sites, sistemas e ferramentas que tiram trabalho repetido da sua rotina. Role para abrir a janela.</p><div class="acoes"><a class="bt esc" href="#orcamento">Pedir orçamento</a><a href="#projetos">Ver projetos</a></div></div></div>
+  <div class="passo"><div class="w"><h2>Uma tela que sua equipe entende</h2><p>Só o que cada pessoa usa, com as palavras do seu negócio. Sem menu sobrando e sem manual de cem páginas.</p></div></div>
+  <div class="passo claro"><div class="w"><h2>As regras do seu jeito</h2><p>Quem aprova, o que acontece depois, quando avisar. O caminho que hoje depende da memória de alguém passa a andar sozinho.</p></div></div>
+  <div class="passo claro"><div class="w"><h2>Os números no lugar</h2><p>Cada registro alimenta o painel. Você vê o que vendeu, o que falta e o que parou, sem montar planilha.</p></div></div>
+  <div class="passo"><div class="w"><h2>Tudo montado para você</h2><p>Você conta o problema, recebe um orçamento por escrito e acompanha o projeto até entrar no ar.</p><div class="acoes"><a class="bt esc" href="#orcamento">Contar meu problema</a></div></div></div>
+  <div class="trilho" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b id="trilho"></b></div>
+</div></section>
 
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-nerty-cyan/10 border border-nerty-cyan/30 flex items-center justify-center">
-          <i data-lucide="layers" class="w-5 h-5 text-nerty-cyan"></i>
-        </div>
-        <div class="flex flex-col">
-          <span class="font-heading font-bold text-lg tracking-tight text-white">NertySoft</span>
-          <span class="text-[10px] text-nerty-gray tracking-wider uppercase font-medium -mt-1">Software Sob Medida</span>
-        </div>
-      </a>
+<style>
+.sv{padding-block:110px 60px}
+.sv .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px}.sv .t p{max-width:24em;font-size:18px;color:var(--cinza)}
+h2.g{font-size:clamp(36px,5.6vw,76px);line-height:1;letter-spacing:-.045em}
+.pilha{margin-top:56px;display:grid;gap:28px}
+.pilha article{position:sticky;top:calc(96px + var(--i)*16px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;min-height:min(560px,72vh);border-radius:36px;padding:48px 48px 48px 56px;overflow:hidden;transform-origin:50% 0}
+.pilha h3{font-size:clamp(30px,3.6vw,48px);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+.pilha p{font-size:18px;margin-top:18px;max-width:27em}.pilha p+p{font-weight:700;font-size:16px}
+.demo{position:relative;height:390px;border-radius:24px;background:rgb(255 255 255/.55);overflow:hidden}
+.demo *{animation-play-state:paused}.vivo *{animation-play-state:running!important}
+.a1{background:#cfe3f8}.a2{background:var(--ambar);color:var(--noite)}.a3{background:var(--vivo);color:#fff}.a4{background:var(--noite);color:#fff}.a3 .demo,.a4 .demo{background:rgb(255 255 255/.12)}
+/* site se montando */
+.d1 .jn{position:absolute;inset:44px 60px -20px 40px;background:#fff;border-radius:18px;box-shadow:0 26px 50px -20px rgb(6 24 50/.45);padding:52px 22px 0;overflow:hidden}
+.d1 .jn::before{content:"";position:absolute;inset:0 0 auto;height:34px;background:radial-gradient(circle at 20px 50%,var(--ambar) 6px,#0000 6.5px),#123a6b}
+.d1 .jn>*{animation:monta 7s infinite cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--k)*.22s)}
+@keyframes monta{0%{transform:translateY(60px) scale(.7);opacity:0}9%,86%{transform:none;opacity:1}94%,100%{transform:translateY(-24px);opacity:0}}
+.d1 .h{height:120px;border-radius:14px;background:linear-gradient(120deg,#0f8a78,#34c2a4)}.d1 .l{height:20px;border-radius:8px;background:#0e2a4e;width:70%;margin-top:18px}.d1 .l+.l{height:11px;background:#c3d3e4;width:88%;margin-top:12px}
+.d1 .tr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.d1 .tr i{height:84px;border-radius:12px;background:#e3edf8}.d1 .tr i:nth-child(2){background:#ffe2a8}
+.zap{position:absolute;right:20px;bottom:30px;background:#0f8a78;color:#fff;border-radius:18px 18px 4px 18px;padding:14px 18px;font-weight:700;font-size:15px;box-shadow:0 14px 30px -10px rgb(6 24 50/.5);animation:zap 7s infinite cubic-bezier(.3,1.6,.5,1) both}
+@keyframes zap{0%,34%{transform:scale(0);opacity:0}40%,86%{transform:none;opacity:1}94%,100%{transform:scale(0);opacity:0}}
+/* cartão que anda */
+.d2 .qd{position:absolute;inset:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.d2 .qd>div{background:rgb(255 255 255/.75);border-radius:16px;padding:14px;font-weight:700;font-size:14px}
+.d2 .qd i{display:block;height:58px;border-radius:12px;background:#fff;margin-top:12px;box-shadow:0 4px 10px -4px rgb(6 24 50/.3)}
+.d2 .an{position:absolute;left:46px;top:228px;width:calc((100% - 100px)/3 - 20px);height:66px;border-radius:13px;background:var(--noite);color:#fff;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.35;animation:anda 6s infinite cubic-bezier(.6,0,.2,1)}
+.d2 .an small{display:block;font-weight:500;font-size:13px;color:#c6d8ec}
+@keyframes anda{0%,14%{transform:none}20%{transform:translateY(-16px) rotate(-4deg)}34%,50%{transform:translateX(calc(100% + 34px))}56%{transform:translate(calc(100% + 34px),-16px) rotate(-4deg)}70%,92%{transform:translateX(calc(200% + 68px));opacity:1}97%{transform:translateX(calc(200% + 68px));opacity:0}98%{transform:none;opacity:0}100%{opacity:1}}
+/* planilha que se preenche */
+.d3 .pl{position:absolute;inset:36px;background:#fff;color:var(--tinta);border-radius:18px;padding:12px 22px;display:grid;font-size:16px;font-weight:650}
+.d3 .pl div{display:flex;align-items:center;gap:14px;border-bottom:1px solid #dbe6f1}.d3 .pl div:last-child{border:0}
+.d3 .pl u{margin-left:auto;width:118px;height:14px;border-radius:7px;background:#e3edf8;overflow:hidden}.d3 .pl u::before{content:"";display:block;height:100%;border-radius:7px;background:var(--vivo);transform-origin:0 0;animation:enche 6s infinite both;animation-delay:calc(var(--k)*.7s)}
+@keyframes enche{0%{transform:scaleX(0)}14%,84%{transform:none}94%,100%{transform:scaleX(0)}}
+.d3 .pl b{width:28px;height:28px;border-radius:50%;background:var(--ambar);display:grid;place-items:center;animation:tique 6s infinite cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--k)*.7s)}
+@keyframes tique{0%,12%{transform:scale(0)}18%,84%{transform:none}94%,100%{transform:scale(0)}}
+/* gráfico vivo */
+.d4 svg{position:absolute;inset:0;width:100%;height:100%}.d4 path.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:traca 7s infinite cubic-bezier(.4,0,.3,1) both}@keyframes traca{0%{stroke-dashoffset:1}45%,90%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+.d4 .al{position:absolute;right:24px;top:26px;background:#fff;color:var(--noite);border-radius:16px;padding:14px 18px;font-weight:750;font-size:15px;line-height:1.35;animation:zap 7s infinite cubic-bezier(.3,1.6,.5,1) both}.d4 .al small{display:block;font-weight:500;font-size:13px;color:var(--cinza)}
+@media(max-width:900px){.sv{padding-block:72px 30px}.pilha{margin-top:36px;gap:20px}.pilha article{position:static;grid-template-columns:minmax(0,1fr);gap:28px;padding:32px 22px 22px;border-radius:28px;min-height:0}.demo{height:320px}.d1 .jn{inset:28px 24px -20px}.d1 .h{height:92px}.d1 .tr i{height:64px}.d2 .qd{inset:16px;gap:8px}.d2 .qd>div{padding:10px 8px;font-size:13px}.d2 .an{left:22px;top:196px;width:calc((100% - 48px)/3 - 12px);padding:10px;font-size:13px}.d2 .an small{display:none}@keyframes anda{0%,14%{transform:none}34%,50%{transform:translateX(calc(100% + 20px))}70%,92%{transform:translateX(calc(200% + 40px));opacity:1}97%{transform:translateX(calc(200% + 40px));opacity:0}98%{transform:none;opacity:0}100%{opacity:1}}.d3 .pl{inset:16px;padding:8px 14px;font-size:15px}.d3 .pl u{width:74px}}
+</style>
+<section class="sv" id="servicos"><div class="w">
+  <div class="t"><h2 class="g">O que a gente faz</h2><p>Do site de uma página ao sistema que a empresa inteira usa.</p></div>
+  <div class="pilha">
+    <article class="a1" style="--i:0"><div><h3>Sites que levam ao WhatsApp</h3><p>Rápidos, animados e bons de usar no celular. Domínio e hospedagem ficam no seu nome.</p><p>Para quem não tem site ou tem um que não ajuda a vender.</p></div><div class="demo d1" aria-hidden="true"><div class="jn"><div class="h" style="--k:0"></div><div class="l" style="--k:1"></div><div class="l" style="--k:2"></div><div class="tr" style="--k:3"><i></i><i></i><i></i></div></div><div class="zap">Olá! Vi o site e quero um orçamento</div></div></article>
+    <article class="a2" style="--i:1"><div><h3>Sistemas sob medida</h3><p>Agenda, ordem de serviço, estoque, portal do cliente. As telas seguem o jeito que a sua equipe trabalha.</p><p>Para quem já tentou sistema pronto e não se encaixou.</p></div><div class="demo d2" aria-hidden="true"><div class="qd"><div>Novo<i></i><i></i></div><div>Fazendo<i></i></div><div>Pronto<i></i><i></i></div></div><div class="an">Pedido 58<small>Troca de pastilhas</small></div></div></article>
+    <article class="a3" style="--i:2"><div><h3>Ferramentas para a rotina</h3><p>Automação que preenche, copia, avisa e liga programas que não conversam. Extensões de navegador e robôs de atendimento.</p><p>Para quem repete a mesma tarefa todo dia.</p></div><div class="demo d3" aria-hidden="true"><div class="pl"><div style="--k:0"><b>✓</b>Ler o pedido<u></u></div><div style="--k:1"><b>✓</b>Lançar na planilha<u></u></div><div style="--k:2"><b>✓</b>Gerar a cobrança<u></u></div><div style="--k:3"><b>✓</b>Avisar o cliente<u></u></div></div></div></article>
+    <article class="a4" style="--i:3"><div><h3>Painéis e monitoramento</h3><p>Operação, servidores e sensores em uma tela só, com aviso no celular quando algo sai do normal.</p><p>Para quem só descobre o problema depois que parou.</p></div><div class="demo d4" aria-hidden="true"><svg viewBox="0 0 560 390" preserveAspectRatio="none"><g stroke="#fff" stroke-opacity=".14"><path d="M0 120H560M0 200H560M0 280H560"/></g><path class="ln" pathLength="1" d="M0 300C60 290 80 240 130 250S210 300 260 262 330 200 380 214 440 120 470 104 530 150 560 140" fill="none" stroke="#fbab18" stroke-width="7" stroke-linecap="round"/><path class="ln" pathLength="1" d="M0 340C80 330 120 318 190 326S320 300 400 306 500 280 560 284" fill="none" stroke="#7dbaf5" stroke-width="5" stroke-linecap="round"/></svg><div class="al">Temperatura alta na sala<small>Aviso enviado no celular</small></div></div></article>
+  </div>
+</div></section>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#servicos" class="hover:text-nerty-cyan transition-colors">O Que Fazemos</a>
-        <a href="#metodologia" class="hover:text-nerty-cyan transition-colors">Como Trabalhamos</a>
-        <a href="#cases" class="hover:text-nerty-cyan transition-colors">Projetos Reais</a>
-        <a href="#simulador" class="hover:text-nerty-cyan transition-colors">Simulador</a>
-        <a href="#faq" class="hover:text-nerty-cyan transition-colors">Dúvidas</a>
-      </nav>
+<style>
+.pj{background:#eaf2fb;padding-block:96px}
+.pj .intro{max-width:44em;margin-top:18px;font-size:18px;color:#34495f}
+.est{display:inline-block;margin-bottom:14px;padding:5px 13px;border-radius:8px;font-size:14px;font-weight:700;background:#fff;color:var(--azul)}
+.p1{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:center;margin-top:56px}
+.p1 p,.p2 p,.p3 p{color:#34495f;margin-top:12px}
+.p1 a,.p2 a,.p3 a{display:inline-block;margin-top:14px;padding:8px 0;font-weight:700;text-underline-offset:4px;color:var(--azul)}
+.p2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:72px}
+.p2 article{border-radius:26px;padding:40px 40px 0;overflow:hidden;display:flex;flex-direction:column}
+.p2 .a{background:#0f5f58}.p2 .b{background:var(--ambar)}
+.p2 .a *{color:#fff}.p2 .a .est{color:#0f5f58}.p2 .b h3,.p2 .b p{color:var(--noite)}
+.p2 .fones{display:flex;gap:20px;justify-content:center;height:400px;margin-top:32px;margin-block-start:auto;padding-top:32px}
+.p2 .cel{align-self:flex-start;flex:0 1 230px;transform:translateY(calc((1 - var(--v,1))*150px)) rotate(calc((1 - var(--v,1))*-7deg));will-change:transform}.p2 .cel+.cel{transform:translateY(calc((1 - var(--v,1))*260px + 26px)) rotate(calc((1 - var(--v,1))*9deg))}
+.p1 .janela{transform:perspective(1400px) rotateX(calc((1 - var(--v,1))*24deg)) scale(calc(.86 + var(--v,1)*.14));transform-origin:50% 100%}
+.p3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:72px}
+.p3 svg{display:block;width:100%;height:auto;margin-bottom:26px;border-radius:22px;background:var(--noite)}
+@media(max-width:860px){.pj{padding-block:64px}.p1,.p2,.p3{grid-template-columns:minmax(0,1fr)}.p1{margin-top:40px;gap:28px}.p2,.p3{margin-top:48px;gap:36px}.p2 article{padding:30px 24px 0}.p2 .fones{height:330px;gap:12px}}
+</style>
+<section class="pj" id="projetos"><div class="w">
+  <h2 class="g">O que já criamos</h2>
+  <p class="intro">As telas abaixo são dos sistemas que criamos, com dados de exemplo. Cada projeto diz se já está no ar ou ainda em desenvolvimento.</p>
 
-      <div class="flex items-center gap-3">
-        <a id="btn-header-cta"
-           href="#"
-           target="_blank"
-           class="inline-flex items-center gap-2 bg-nerty-cyan hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl transition-colors">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>Falar no WhatsApp</span>
-        </a>
-      </div>
-    </div>
-  </header>
+  <article class="p1">
+    <div class="janela"><div class="barra"><i></i><span>soft.nerty.com.br</span></div><img src="assets/telas/oficina.webp" width="1008" height="433" loading="lazy" alt="Checklist de entrada do veículo com itens aprovados, em atenção e críticos"></div>
+    <div><span class="est">No ar, aberto para teste</span><h3>Plataforma de gestão NertySoft</h3><p>Uma base só que muda conforme o negócio: a oficina vê ordem de serviço e checklist, o salão vê agenda e comanda, a loja vê caixa e estoque.</p><a href="https://soft.nerty.com.br/" target="_blank" rel="noopener">Abrir a plataforma</a></div>
+  </article>
 
-  <!-- Hero -->
-  <section class="relative pt-16 sm:pt-24 pb-20 sm:pb-28 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-nerty-cyan text-xs font-semibold uppercase tracking-wider mb-8 scroll-reveal is-visible">
-        <span class="w-1.5 h-1.5 rounded-full bg-nerty-cyan"></span>
-        <span>Sistemas Sob Medida · Plataformas Web · Visão Computacional</span>
-      </div>
-
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.12] scroll-reveal is-visible">
-        Software feito sob medida para resolver o problema real da sua operação.
-      </h1>
-
-      <p class="mt-6 text-base sm:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed scroll-reveal delay-100 is-visible">
-        Sistemas de gestão, portais web, dashboards e visão computacional (LPR) desenhados a partir do seu fluxo de trabalho — não de um template genérico.
-      </p>
-
-      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center scroll-reveal delay-200 is-visible">
-        <a href="#simulador" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-nerty-cyan hover:bg-cyan-300 text-slate-950 font-bold px-8 py-4 rounded-xl transition-colors">
-          <i data-lucide="sparkles" class="w-5 h-5"></i>
-          <span>Simular Meu Projeto</span>
-        </a>
-        <a href="#cases" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 glass-card hover:border-white/20 text-slate-200 font-semibold px-8 py-4 rounded-xl transition-colors">
-          <i data-lucide="folder-code" class="w-5 h-5 text-nerty-cyan"></i>
-          <span>Ver Projetos Reais</span>
-        </a>
-      </div>
-
-      <!-- Diferenciais (sem métricas inventadas) -->
-      <div class="mt-16 sm:mt-20 max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 text-left scroll-reveal delay-300 is-visible">
-        <div class="glass-card p-5 rounded-2xl">
-          <i data-lucide="git-branch" class="w-5 h-5 text-nerty-cyan mb-3"></i>
-          <p class="text-sm font-bold text-white">Arquitetura sob medida</p>
-          <p class="text-xs text-slate-400 mt-1">Construída em cima do seu processo, não adaptada de um produto pronto.</p>
-        </div>
-        <div class="glass-card p-5 rounded-2xl">
-          <i data-lucide="rocket" class="w-5 h-5 text-nerty-cyan mb-3"></i>
-          <p class="text-sm font-bold text-white">Entrega incremental</p>
-          <p class="text-xs text-slate-400 mt-1">Versões funcionais desde as primeiras semanas, com validação contínua.</p>
-        </div>
-        <div class="glass-card p-5 rounded-2xl">
-          <i data-lucide="key-round" class="w-5 h-5 text-nerty-cyan mb-3"></i>
-          <p class="text-sm font-bold text-white">Código 100% seu</p>
-          <p class="text-xs text-slate-400 mt-1">Sem aprisionamento de plataforma. O sistema e o código-fonte são da sua empresa.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Serviços -->
-  <section id="servicos" class="py-24 relative border-t border-white/5 bg-slate-950/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
-        <span class="text-xs font-bold tracking-widest text-nerty-cyan uppercase font-mono">Áreas de Atuação</span>
-        <h2 class="text-3xl sm:text-5xl font-heading font-bold text-white mt-2">
-          O que construímos.
-        </h2>
-        <p class="text-slate-400 mt-4 text-sm sm:text-base">
-          De sistemas de gestão corporativos a ferramentas com visão computacional e portais de autoatendimento.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <div class="glass-card p-8 rounded-2xl scroll-reveal delay-100">
-          <div class="w-11 h-11 rounded-xl bg-nerty-cyan/10 border border-nerty-cyan/20 text-nerty-cyan flex items-center justify-center mb-6">
-            <i data-lucide="layout-grid" class="w-5 h-5"></i>
-          </div>
-          <h3 class="text-lg font-heading font-bold text-white mb-3">Sistemas de Gestão & ERPs Sob Medida</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Elimine retrabalho e planilhas desconexas com painéis operacionais feitos sob medida para ordens de serviço, estoque, fluxo de caixa e relatórios.
-          </p>
-        </div>
-
-        <div class="glass-card p-8 rounded-2xl scroll-reveal delay-200">
-          <div class="w-11 h-11 rounded-xl bg-nerty-cyan/10 border border-nerty-cyan/20 text-nerty-cyan flex items-center justify-center mb-6">
-            <i data-lucide="laptop" class="w-5 h-5"></i>
-          </div>
-          <h3 class="text-lg font-heading font-bold text-white mb-3">Plataformas Web & Portais de Clientes</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Áreas de membros, portais de autoatendimento, agendamento online e plataformas completas para atender seus clientes.
-          </p>
-        </div>
-
-        <div class="glass-card p-8 rounded-2xl scroll-reveal delay-300">
-          <div class="w-11 h-11 rounded-xl bg-nerty-cyan/10 border border-nerty-cyan/20 text-nerty-cyan flex items-center justify-center mb-6">
-            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-          </div>
-          <h3 class="text-lg font-heading font-bold text-white mb-3">Painéis Administrativos & Dashboards</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Dados centralizados com gráficos em tempo real, relatórios exportáveis (PDF/Excel) e auditoria operacional.
-          </p>
-        </div>
-
-        <div class="glass-card p-8 rounded-2xl scroll-reveal delay-100">
-          <div class="w-11 h-11 rounded-xl bg-nerty-cyan/10 border border-nerty-cyan/20 text-nerty-cyan flex items-center justify-center mb-6">
-            <i data-lucide="camera" class="w-5 h-5"></i>
-          </div>
-          <h3 class="text-lg font-heading font-bold text-white mb-3">Visão Computacional & LPR (Placas)</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Leitura e reconhecimento automático de placas via câmeras IP, controle de cancelas e auditoria de acessos.
-          </p>
-        </div>
-
-        <div class="glass-card p-8 rounded-2xl scroll-reveal delay-200">
-          <div class="w-11 h-11 rounded-xl bg-nerty-cyan/10 border border-nerty-cyan/20 text-nerty-cyan flex items-center justify-center mb-6">
-            <i data-lucide="globe" class="w-5 h-5"></i>
-          </div>
-          <h3 class="text-lg font-heading font-bold text-white mb-3">Sites & Landing Pages de Alta Performance</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Páginas rápidas, com design direto e SEO cuidado para converter visitantes em contatos qualificados.
-          </p>
-        </div>
-
-        <div class="glass-card p-8 rounded-2xl scroll-reveal delay-300">
-          <div class="w-11 h-11 rounded-xl bg-nerty-cyan/10 border border-nerty-cyan/20 text-nerty-cyan flex items-center justify-center mb-6">
-            <i data-lucide="database" class="w-5 h-5"></i>
-          </div>
-          <h3 class="text-lg font-heading font-bold text-white mb-3">Modernização de Sistemas & Bancos de Dados</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Refatoração de arquiteturas antigas, otimização de consultas e interfaces modernas com mais estabilidade.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Metodologia -->
-  <section id="metodologia" class="py-24 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
-        <span class="text-xs font-bold tracking-widest text-nerty-cyan uppercase font-mono">Processo</span>
-        <h2 class="text-3xl sm:text-5xl font-heading font-bold text-white mt-2">
-          Como trabalhamos.
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div class="glass-card p-6 rounded-2xl scroll-reveal delay-100">
-          <span class="text-2xl font-heading font-bold text-nerty-cyan/40">01</span>
-          <h4 class="text-base font-heading font-bold text-white mt-2 mb-2">Diagnóstico & Escopo</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">Mapeamos o fluxo do seu negócio e definimos os módulos indispensáveis.</p>
-        </div>
-        <div class="glass-card p-6 rounded-2xl scroll-reveal delay-200">
-          <span class="text-2xl font-heading font-bold text-nerty-cyan/40">02</span>
-          <h4 class="text-base font-heading font-bold text-white mt-2 mb-2">Design & Fluxos</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">Telas simples e diretas para sua equipe aprender a usar em minutos.</p>
-        </div>
-        <div class="glass-card p-6 rounded-2xl scroll-reveal delay-300">
-          <span class="text-2xl font-heading font-bold text-nerty-cyan/40">03</span>
-          <h4 class="text-base font-heading font-bold text-white mt-2 mb-2">Desenvolvimento Ágil</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">Ciclos curtos com validações frequentes e código limpo e escalável.</p>
-        </div>
-        <div class="glass-card p-6 rounded-2xl scroll-reveal delay-400">
-          <span class="text-2xl font-heading font-bold text-nerty-cyan/40">04</span>
-          <h4 class="text-base font-heading font-bold text-white mt-2 mb-2">Implantação & Suporte</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">Colocamos em produção, treinamos a equipe e damos suporte pelo WhatsApp.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cases Reais -->
-  <section id="cases" class="py-24 border-t border-white/5 bg-slate-950/40 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
-        <span class="text-xs font-bold tracking-widest text-nerty-cyan uppercase font-mono">Projetos Reais</span>
-        <h2 class="text-3xl sm:text-5xl font-heading font-bold text-white mt-2">
-          Sistemas que já estão em operação.
-        </h2>
-        <p class="text-slate-400 mt-4 text-sm sm:text-base">
-          Fotos, telas e vídeos reais de projetos entregues — não mockups genéricos.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-        <!-- Case 1: LPR -->
-        <article class="glass-card rounded-2xl overflow-hidden scroll-reveal delay-100">
-
-          <!--
-            Case: LPR
-            Cover: coloque o arquivo em assets/cases/lpr/capa.jpg (recomendado 1200x675px)
-            Vídeo: coloque assets/cases/lpr/video.mp4 — o botão "Ver vídeo" aparece sozinho quando o arquivo existir
-            Fotos extras: assets/cases/lpr/foto-2.jpg, foto-3.jpg, foto-4.jpg — cada uma aparece sozinha quando existir
-          -->
-          <div class="media-slot relative aspect-video bg-black/40" data-slug="lpr">
-            <img src="assets/cases/lpr/capa.jpg" alt="Sistema LPR em operação" loading="lazy"
-                 class="real-media absolute inset-0 w-full h-full object-cover opacity-0"
-                 onload="this.classList.remove('opacity-0')"
-                 onerror="mediaError(this)">
-            <div class="media-placeholder absolute inset-0 items-center justify-center flex-col gap-2 text-center p-6 text-slate-500">
-              <i data-lucide="image" class="w-6 h-6"></i>
-              <p class="text-xs">Registro fotográfico deste projeto em preparação</p>
-            </div>
-            <button id="video-btn-lpr" onclick="openVideoModal('lpr')" class="hidden absolute inset-0 items-center justify-center bg-black/30 hover:bg-black/50 transition-colors group">
-              <span class="w-14 h-14 rounded-full bg-white/90 group-hover:bg-white flex items-center justify-center">
-                <i data-lucide="play" class="w-6 h-6 text-slate-900 ml-0.5"></i>
-              </span>
-            </button>
-          </div>
-
-          <div class="p-8">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-nerty-cyan/10 text-nerty-cyan border border-nerty-cyan/20">
-                Visão Computacional & Segurança
-              </span>
-            </div>
-            <h3 class="text-xl font-heading font-bold text-white mb-1">Sistema LPR de Reconhecimento Automático de Placas</h3>
-            <p class="text-xs text-slate-500 mb-4">Cliente: <span class="text-slate-300">a definir</span></p>
-            <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-              Identificação em tempo real de placas (Mercosul e padrão antigo) a partir de câmeras IP, com liberação de cancelas e histórico de auditoria completo.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 mb-4">
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Câmeras IP</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Tempo Real</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Controle de Acesso</span>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="openLightbox('assets/cases/lpr/foto-2.jpg')" onerror="this.remove()" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/lpr/foto-2.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-              <button onclick="openLightbox('assets/cases/lpr/foto-3.jpg')" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/lpr/foto-3.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-              <button onclick="openLightbox('assets/cases/lpr/foto-4.jpg')" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/lpr/foto-4.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-            </div>
-            <!-- Depoimento real do cliente (descomente e preencha quando tiver):
-            <blockquote class="mt-6 pt-6 border-t border-white/5 text-sm text-slate-300 italic">
-              "Frase real do cliente aqui."
-              <footer class="mt-2 not-italic text-xs text-slate-500">— Nome, Cargo/Empresa</footer>
-            </blockquote>
-            -->
-          </div>
-        </article>
-
-        <!-- Case 2: ERP Oficina -->
-        <article class="glass-card rounded-2xl overflow-hidden scroll-reveal delay-200">
-          <!--
-            Case: ERP Oficina
-            Cover: assets/cases/erp-oficina/capa.jpg | Vídeo: assets/cases/erp-oficina/video.mp4
-            Fotos extras: assets/cases/erp-oficina/foto-2.jpg, foto-3.jpg, foto-4.jpg
-          -->
-          <div class="media-slot relative aspect-video bg-black/40" data-slug="erp-oficina">
-            <img src="assets/cases/erp-oficina/capa.jpg" alt="ERP para oficinas em uso" loading="lazy"
-                 class="real-media absolute inset-0 w-full h-full object-cover opacity-0"
-                 onload="this.classList.remove('opacity-0')"
-                 onerror="mediaError(this)">
-            <div class="media-placeholder absolute inset-0 items-center justify-center flex-col gap-2 text-center p-6 text-slate-500">
-              <i data-lucide="image" class="w-6 h-6"></i>
-              <p class="text-xs">Registro fotográfico deste projeto em preparação</p>
-            </div>
-            <button id="video-btn-erp-oficina" onclick="openVideoModal('erp-oficina')" class="hidden absolute inset-0 items-center justify-center bg-black/30 hover:bg-black/50 transition-colors group">
-              <span class="w-14 h-14 rounded-full bg-white/90 group-hover:bg-white flex items-center justify-center">
-                <i data-lucide="play" class="w-6 h-6 text-slate-900 ml-0.5"></i>
-              </span>
-            </button>
-          </div>
-
-          <div class="p-8">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-nerty-cyan/10 text-nerty-cyan border border-nerty-cyan/20">
-                Gestão Operacional & Financeira
-              </span>
-            </div>
-            <h3 class="text-xl font-heading font-bold text-white mb-1">ERP Especializado para Oficinas & Auto Centers</h3>
-            <p class="text-xs text-slate-500 mb-4">Cliente: <span class="text-slate-300">a definir</span></p>
-            <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-              Emissão de Ordens de Serviço, orçamentos e relatórios em PDF, controle de peças em estoque e cálculo automático de comissões por mecânico.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 mb-4">
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Relatórios PDF</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Gestão de OS</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Comissões</span>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="openLightbox('assets/cases/erp-oficina/foto-2.jpg')" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/erp-oficina/foto-2.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-              <button onclick="openLightbox('assets/cases/erp-oficina/foto-3.jpg')" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/erp-oficina/foto-3.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-              <button onclick="openLightbox('assets/cases/erp-oficina/foto-4.jpg')" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/erp-oficina/foto-4.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-            </div>
-            <!-- Depoimento real do cliente (descomente e preencha quando tiver):
-            <blockquote class="mt-6 pt-6 border-t border-white/5 text-sm text-slate-300 italic">
-              "Frase real do cliente aqui."
-              <footer class="mt-2 not-italic text-xs text-slate-500">— Nome, Cargo/Empresa</footer>
-            </blockquote>
-            -->
-          </div>
-        </article>
-
-        <!-- Case 3: Agendamentos -->
-        <article class="glass-card rounded-2xl overflow-hidden scroll-reveal delay-100">
-          <!--
-            Case: Agendamento
-            Cover: assets/cases/agendamento/capa.jpg | Vídeo: assets/cases/agendamento/video.mp4
-            Fotos extras: assets/cases/agendamento/foto-2.jpg, foto-3.jpg, foto-4.jpg
-          -->
-          <div class="media-slot relative aspect-video bg-black/40" data-slug="agendamento">
-            <img src="assets/cases/agendamento/capa.jpg" alt="Plataforma de agendamento online" loading="lazy"
-                 class="real-media absolute inset-0 w-full h-full object-cover opacity-0"
-                 onload="this.classList.remove('opacity-0')"
-                 onerror="mediaError(this)">
-            <div class="media-placeholder absolute inset-0 items-center justify-center flex-col gap-2 text-center p-6 text-slate-500">
-              <i data-lucide="image" class="w-6 h-6"></i>
-              <p class="text-xs">Registro fotográfico deste projeto em preparação</p>
-            </div>
-            <button id="video-btn-agendamento" onclick="openVideoModal('agendamento')" class="hidden absolute inset-0 items-center justify-center bg-black/30 hover:bg-black/50 transition-colors group">
-              <span class="w-14 h-14 rounded-full bg-white/90 group-hover:bg-white flex items-center justify-center">
-                <i data-lucide="play" class="w-6 h-6 text-slate-900 ml-0.5"></i>
-              </span>
-            </button>
-          </div>
-
-          <div class="p-8">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-nerty-cyan/10 text-nerty-cyan border border-nerty-cyan/20">
-                Autoatendimento & Mobile
-              </span>
-            </div>
-            <h3 class="text-xl font-heading font-bold text-white mb-1">Plataforma de Agendamentos Online</h3>
-            <p class="text-xs text-slate-500 mb-4">Cliente: <span class="text-slate-300">a definir</span></p>
-            <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-              Página de agendamento onde o cliente final escolhe profissional e horário em segundos, com confirmação imediata e gestão centralizada.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 mb-4">
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Agendamento 24h</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Multi-profissional</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Relatórios</span>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="openLightbox('assets/cases/agendamento/foto-2.jpg')" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/agendamento/foto-2.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-              <button onclick="openLightbox('assets/cases/agendamento/foto-3.jpg')" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/agendamento/foto-3.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-              <button onclick="openLightbox('assets/cases/agendamento/foto-4.jpg')" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/agendamento/foto-4.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-            </div>
-            <!-- Depoimento real do cliente (descomente e preencha quando tiver):
-            <blockquote class="mt-6 pt-6 border-t border-white/5 text-sm text-slate-300 italic">
-              "Frase real do cliente aqui."
-              <footer class="mt-2 not-italic text-xs text-slate-500">— Nome, Cargo/Empresa</footer>
-            </blockquote>
-            -->
-          </div>
-        </article>
-
-        <!-- Case 4: PDV & Varejo -->
-        <article class="glass-card rounded-2xl overflow-hidden scroll-reveal delay-200">
-          <!--
-            Case: PDV
-            Cover: assets/cases/pdv/capa.jpg | Vídeo: assets/cases/pdv/video.mp4
-            Fotos extras: assets/cases/pdv/foto-2.jpg, foto-3.jpg, foto-4.jpg
-          -->
-          <div class="media-slot relative aspect-video bg-black/40" data-slug="pdv">
-            <img src="assets/cases/pdv/capa.jpg" alt="Frente de caixa (PDV) em uso" loading="lazy"
-                 class="real-media absolute inset-0 w-full h-full object-cover opacity-0"
-                 onload="this.classList.remove('opacity-0')"
-                 onerror="mediaError(this)">
-            <div class="media-placeholder absolute inset-0 items-center justify-center flex-col gap-2 text-center p-6 text-slate-500">
-              <i data-lucide="image" class="w-6 h-6"></i>
-              <p class="text-xs">Registro fotográfico deste projeto em preparação</p>
-            </div>
-            <button id="video-btn-pdv" onclick="openVideoModal('pdv')" class="hidden absolute inset-0 items-center justify-center bg-black/30 hover:bg-black/50 transition-colors group">
-              <span class="w-14 h-14 rounded-full bg-white/90 group-hover:bg-white flex items-center justify-center">
-                <i data-lucide="play" class="w-6 h-6 text-slate-900 ml-0.5"></i>
-              </span>
-            </button>
-          </div>
-
-          <div class="p-8">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-nerty-cyan/10 text-nerty-cyan border border-nerty-cyan/20">
-                Varejo & Estoque
-              </span>
-            </div>
-            <h3 class="text-xl font-heading font-bold text-white mb-1">Frente de Caixa (PDV) & Controle de Estoque Multi-unidade</h3>
-            <p class="text-xs text-slate-500 mb-4">Cliente: <span class="text-slate-300">a definir</span></p>
-            <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-              Frente de caixa rápida com leitor de código de barras, alerta de reposição mínima de estoque e fechamento de caixa por operador.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 mb-4">
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Frente de Caixa</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Alerta de Estoque</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Código de Barras</span>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="openLightbox('assets/cases/pdv/foto-2.jpg')" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/pdv/foto-2.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-              <button onclick="openLightbox('assets/cases/pdv/foto-3.jpg')" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/pdv/foto-3.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-              <button onclick="openLightbox('assets/cases/pdv/foto-4.jpg')" class="thumb w-14 h-14 rounded-lg overflow-hidden border border-white/10">
-                <img src="assets/cases/pdv/foto-4.jpg" class="w-full h-full object-cover" onerror="this.closest('button').remove()">
-              </button>
-            </div>
-            <!-- Depoimento real do cliente (descomente e preencha quando tiver):
-            <blockquote class="mt-6 pt-6 border-t border-white/5 text-sm text-slate-300 italic">
-              "Frase real do cliente aqui."
-              <footer class="mt-2 not-italic text-xs text-slate-500">— Nome, Cargo/Empresa</footer>
-            </blockquote>
-            -->
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Simulador -->
-  <section id="simulador" class="py-24 relative">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="text-center mb-12 scroll-reveal">
-        <span class="text-xs font-bold tracking-widest text-nerty-cyan uppercase font-mono">Diagnóstico Inicial</span>
-        <h2 class="text-3xl sm:text-5xl font-heading font-bold text-white mt-2">
-          Simulador de Projeto Sob Medida
-        </h2>
-        <p class="text-slate-400 mt-2 text-sm">
-          Escolha os parâmetros do que você precisa e monte um resumo para alinharmos pelo WhatsApp.
-        </p>
-      </div>
-
-      <div class="glass-card rounded-2xl p-6 sm:p-10 scroll-reveal delay-100">
-        <div class="space-y-6">
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-200 mb-3 font-heading">
-              1. Qual o tipo de solução que você quer criar?
-            </label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="flex items-center gap-3 p-4 rounded-xl border border-white/10 bg-black/40 cursor-pointer hover:border-nerty-cyan transition-colors">
-                <input type="radio" name="sim_type" value="Sistema de Gestão / ERP Interno" class="text-nerty-cyan focus:ring-nerty-cyan" checked onchange="runSimulation()">
-                <div>
-                  <p class="font-medium text-white text-sm">Sistema de Gestão / ERP Interno</p>
-                  <p class="text-xs text-slate-400">Ordens de serviço, finanças e estoque</p>
-                </div>
-              </label>
-
-              <label class="flex items-center gap-3 p-4 rounded-xl border border-white/10 bg-black/40 cursor-pointer hover:border-nerty-cyan transition-colors">
-                <input type="radio" name="sim_type" value="Plataforma Web / Portal de Clientes" class="text-nerty-cyan focus:ring-nerty-cyan" onchange="runSimulation()">
-                <div>
-                  <p class="font-medium text-white text-sm">Plataforma Web / Portal de Clientes</p>
-                  <p class="text-xs text-slate-400">Área de membros, agendamentos, autoatendimento</p>
-                </div>
-              </label>
-
-              <label class="flex items-center gap-3 p-4 rounded-xl border border-white/10 bg-black/40 cursor-pointer hover:border-nerty-cyan transition-colors">
-                <input type="radio" name="sim_type" value="Painel Administrativo / Dashboard BI" class="text-nerty-cyan focus:ring-nerty-cyan" onchange="runSimulation()">
-                <div>
-                  <p class="font-medium text-white text-sm">Painel Administrativo / Dashboard BI</p>
-                  <p class="text-xs text-slate-400">Gráficos, relatórios gerenciais e métricas</p>
-                </div>
-              </label>
-
-              <label class="flex items-center gap-3 p-4 rounded-xl border border-white/10 bg-black/40 cursor-pointer hover:border-nerty-cyan transition-colors">
-                <input type="radio" name="sim_type" value="Site Institucional / Landing Page" class="text-nerty-cyan focus:ring-nerty-cyan" onchange="runSimulation()">
-                <div>
-                  <p class="font-medium text-white text-sm">Site Institucional / Landing Page</p>
-                  <p class="text-xs text-slate-400">Alta performance e foco em conversão</p>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-200 mb-3 font-heading">
-              2. Porte ou complexidade inicial desejada:
-            </label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-white/10 bg-black/40 cursor-pointer hover:border-white/20">
-                <input type="radio" name="sim_scope" value="Compacto / MVP Inicial" class="text-nerty-cyan focus:ring-nerty-cyan" checked onchange="runSimulation()">
-                <div>
-                  <p class="text-sm font-medium text-white">Compacto / MVP</p>
-                  <p class="text-xs text-slate-400">Funcionalidades essenciais</p>
-                </div>
-              </label>
-
-              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-white/10 bg-black/40 cursor-pointer hover:border-white/20">
-                <input type="radio" name="sim_scope" value="Completo / Padrão com Múltiplos Módulos" class="text-nerty-cyan focus:ring-nerty-cyan" onchange="runSimulation()">
-                <div>
-                  <p class="text-sm font-medium text-white">Completo / Padrão</p>
-                  <p class="text-xs text-slate-400">Múltiplos módulos e telas</p>
-                </div>
-              </label>
-
-              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-white/10 bg-black/40 cursor-pointer hover:border-white/20">
-                <input type="radio" name="sim_scope" value="Avançado / Enterprise" class="text-nerty-cyan focus:ring-nerty-cyan" onchange="runSimulation()">
-                <div>
-                  <p class="text-sm font-medium text-white">Avançado / Enterprise</p>
-                  <p class="text-xs text-slate-400">Alto volume e integrações</p>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-200 mb-3 font-heading">
-              3. Recursos adicionais do projeto:
-            </label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-white/5 bg-black/30 cursor-pointer hover:border-white/20">
-                <input type="checkbox" id="chk_estoque" value="Controle de Estoque & Peças / Materiais" class="rounded text-nerty-cyan focus:ring-nerty-cyan" onchange="runSimulation()">
-                <span class="text-sm text-slate-300">Controle de Estoque & Peças / Produtos</span>
-              </label>
-              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-white/5 bg-black/30 cursor-pointer hover:border-white/20">
-                <input type="checkbox" id="chk_notificacoes" value="Alertas & Notificações do Sistema" class="rounded text-nerty-cyan focus:ring-nerty-cyan" onchange="runSimulation()">
-                <span class="text-sm text-slate-300">Alertas e Notificações do Sistema</span>
-              </label>
-              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-white/5 bg-black/30 cursor-pointer hover:border-white/20">
-                <input type="checkbox" id="chk_permissoes" value="Perfis de Usuários & Níveis de Acesso" class="rounded text-nerty-cyan focus:ring-nerty-cyan" onchange="runSimulation()">
-                <span class="text-sm text-slate-300">Perfis de Usuários & Permissões</span>
-              </label>
-              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-white/5 bg-black/30 cursor-pointer hover:border-white/20">
-                <input type="checkbox" id="chk_relatorios" value="Relatórios Avançados & Exportação PDF/Excel" class="rounded text-nerty-cyan focus:ring-nerty-cyan" onchange="runSimulation()">
-                <span class="text-sm text-slate-300">Relatórios & Exportação (PDF/Excel)</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 bg-cyan-950/10 p-6 rounded-2xl border border-cyan-500/20">
-            <div>
-              <p class="text-xs text-nerty-cyan uppercase font-mono font-bold">Diagnóstico Sem Compromisso</p>
-              <p class="text-base sm:text-lg font-heading font-bold text-white mt-0.5">Pronto para detalhar sua ideia?</p>
-              <p class="text-xs text-slate-400">Enviaremos uma análise técnica e proposta customizada.</p>
-            </div>
-
-            <a id="btn-sim-whatsapp" href="#" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-nerty-cyan hover:bg-cyan-300 text-slate-950 font-bold px-6 py-3.5 rounded-xl transition-colors">
-              <i data-lucide="send" class="w-4 h-4"></i>
-              <span>Validar Projeto no WhatsApp</span>
-            </a>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="py-24 border-t border-white/5 bg-slate-950/40 relative">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="text-center mb-16 scroll-reveal">
-        <span class="text-xs font-bold tracking-widest text-nerty-cyan uppercase font-mono">Dúvidas Frequentes</span>
-        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-white mt-2">
-          Perguntas Comuns
-        </h2>
-      </div>
-
-      <div class="space-y-4">
-        <div class="glass-card rounded-2xl p-6 scroll-reveal delay-100">
-          <h3 class="text-base font-heading font-bold text-white">Como funciona o desenvolvimento sob medida com a NertySoft?</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Fazemos uma conversa rápida pelo WhatsApp ou vídeo para entender a sua necessidade. Em seguida desenhamos o escopo, validamos as telas e iniciamos o desenvolvimento com atualizações constantes até a entrega final.
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-6 scroll-reveal delay-200">
-          <h3 class="text-base font-heading font-bold text-white">O código-fonte e o sistema pertencem à minha empresa?</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Sim. O sistema desenvolvido para o seu projeto é de propriedade total da sua empresa, sem taxas ocultas de cancelamento ou aprisionamento tecnológico.
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-6 scroll-reveal delay-300">
-          <h3 class="text-base font-heading font-bold text-white">Qual é o prazo médio de entrega de um sistema?</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Depende do escopo. Trabalhamos em ciclos curtos para entregar uma primeira versão funcional (MVP) o quanto antes e evoluir a partir dela — o prazo exato é definido no diagnóstico inicial.
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-6 scroll-reveal delay-400">
-          <h3 class="text-base font-heading font-bold text-white">Vocês prestam suporte após a entrega?</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Sim. Oferecemos planos de suporte contínuo para manter seu software sempre atualizado, com backups seguros e suporte direto pelo WhatsApp com o desenvolvedor.
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="mt-auto py-12 border-t border-white/5 bg-black/60 text-slate-500 text-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <div class="flex items-center space-x-2">
-        <div class="w-6 h-6 rounded-lg bg-nerty-cyan flex items-center justify-center">
-          <i data-lucide="layers" class="w-3.5 h-3.5 text-slate-950"></i>
-        </div>
-        <span class="font-heading font-bold text-slate-200">NertySoft</span>
-        <span class="text-xs text-slate-600">| Software & Soluções Sob Medida</span>
-      </div>
-      <p class="text-xs text-slate-500">© 2026 NertySoft. Todos os direitos reservados.</p>
-    </div>
-  </footer>
-
-  <!-- Lightbox de fotos -->
-  <div id="lightbox" class="hidden fixed inset-0 z-[100] bg-black/90 items-center justify-center p-4" onclick="closeLightbox()">
-    <img id="lightbox-img" class="max-w-full max-h-full rounded-xl" alt="">
+  <div class="p2">
+    <article class="a"><div><span class="est">No ar, aberto para teste</span><h3>NertyPrag, para dedetizadoras</h3><p>O técnico registra a visita no celular, o cliente assina com o dedo e o certificado sai com QR Code para conferir a validade.</p></div><div class="fones"><img class="cel" src="assets/telas/assinatura.webp" width="415" height="908" loading="lazy" alt="Tela de assinatura do cliente no celular do técnico"><img class="cel" src="assets/telas/certificado.webp" width="415" height="640" loading="lazy" alt="Página que confirma a validade do certificado"></div></article>
+    <article class="b"><div><span class="est">No ar, aberto para teste</span><h3>NertyFood, para pizzarias e lanchonetes</h3><p>O cliente monta a pizza no celular, com sabores e borda, vê o preço na hora e o pedido chega na tela da cozinha.</p></div><div class="fones"><img class="cel" src="assets/telas/pizza.webp" width="415" height="908" loading="lazy" alt="Montagem de pizza com tamanhos, sabores e borda"></div></article>
   </div>
 
-  <!-- Modal de vídeo -->
-  <div id="video-modal" class="hidden fixed inset-0 z-[100] bg-black/95 items-center justify-center p-4" onclick="closeVideoModal(event)">
-    <video id="video-modal-player" controls playsinline class="max-w-4xl w-full rounded-xl" onclick="event.stopPropagation()"></video>
+  <div class="p3">
+    <article>
+      <svg viewBox="0 0 560 250" role="img" aria-label="Desenho: sensores de temperatura, água e porta na sala avisam o painel e o celular"><g fill="none" stroke="#7dbaf5" stroke-width="3"><path d="M150 65H214V125H250M150 125H250M150 185H214V125M310 125H372V80H410M372 125V180H410"/></g><g fill="#174a86"><rect x="24" y="42" width="126" height="46" rx="12"/><rect x="24" y="102" width="126" height="46" rx="12"/><rect x="24" y="162" width="126" height="46" rx="12"/><rect x="410" y="54" width="126" height="52" rx="12"/><rect x="410" y="154" width="126" height="52" rx="12"/></g><rect x="236" y="93" width="88" height="64" rx="14" fill="#fbab18"/><g font-family="Jakarta,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#fff"><text x="87" y="71">Temperatura</text><text x="87" y="131">Água no piso</text><text x="87" y="191">Porta aberta</text><text x="473" y="86">Painel</text><text x="473" y="186">Alerta</text><text x="280" y="131" fill="#0e2a4e">ESP32</text></g></svg>
+      <span class="est">Funcionando, código aberto</span><h3>Vigia da sala de servidores</h3><p>Sensores acompanham temperatura, água no piso e porta aberta. O painel mostra a sala em 3D e o aviso chega pelo Telegram.</p><a href="https://github.com/BrendoNyre/monitoramento-sala-servidores" target="_blank" rel="noopener">Ver o projeto no GitHub</a>
+    </article>
+    <article>
+      <svg viewBox="0 0 560 250" role="img" aria-label="Desenho: placa de veículo sendo lida pela câmera"><path d="M280 14 L470 190H90Z" fill="#174a86"/><rect x="258" y="8" width="44" height="26" rx="8" fill="#7dbaf5"/><rect x="140" y="98" width="280" height="98" rx="12" fill="#fff"/><path d="M152 98H408A12 12 0 0 1 420 110V126H140V110A12 12 0 0 1 152 98Z" fill="#1f6fc4"/><text x="280" y="118" text-anchor="middle" font-family="Jakarta,sans-serif" font-size="14" font-weight="700" fill="#fff">BRASIL</text><text x="280" y="180" text-anchor="middle" font-family="Jakarta,sans-serif" font-size="50" font-weight="800" letter-spacing="3" fill="#10233d">ABC1D23</text><path d="M118 118V78H158M442 118V78H402M118 176V216H158M442 176V216H402" fill="none" stroke="#fbab18" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="est">Em desenvolvimento</span><h3>M7 Access, portão que lê a placa</h3><p>Controle de acesso para hotel e condomínio. A ideia é ler a placa com câmera comum e liberar a entrada só no período contratado.</p>
+    </article>
   </div>
+</div></section>
 
-  <script>
-    // TODO: troque pelo número real da NertySoft (DDI+DDD+Número, ex: 5511987654321)
-    const SEU_WHATSAPP = "5500000000000";
+<style>
+.md{padding-block:96px}
+.md p.i{max-width:44em;margin-top:18px;font-size:18px;color:#34495f}
+.md div.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.md div.g a{color:var(--tinta);text-decoration:none}
+.md div.g .janela{box-shadow:0 0 0 1px var(--linha);transition:transform .2s}
+.md div.g .barra{padding:8px 12px}.md div.g .barra i{width:10px;height:10px}.md div.g .barra span{height:12px;padding:0}
+.md div.g a:hover .janela{transform:translateY(-6px)}
+.md h3{margin-top:20px;font-size:21px}
+.md div.g p{color:var(--cinza);font-size:16px;margin-top:4px}
+.md div.g b{display:inline-block;margin-top:8px;color:var(--vivo);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.md{padding-block:64px}.md div.g{grid-template-columns:minmax(0,1fr);gap:40px}}
+</style>
+<section class="md"><div class="w">
+  <h2 class="g">Abra e mexa</h2>
+  <p class="i">Três sites em 3D, feitos com empresas fictícias, para você sentir o resultado antes de pedir o seu.</p>
+  <div class="g">
+    <a href="assets/modelos/ar-condicionado.html"><div class="janela"><div class="barra"><i></i><span></span></div><img src="assets/telas/3d-mini-ar-condicionado.webp" width="1100" height="698" loading="lazy" alt="Modelo de site para empresa de ar-condicionado"></div><h3>Ar-condicionado</h3><p>Baixe a temperatura e veja a sala inteira mudar.</p><b>Abrir modelo</b></a>
+    <a href="assets/modelos/estetica.html"><div class="janela"><div class="barra"><i></i><span></span></div><img src="assets/telas/3d-mini-estetica.webp" width="1100" height="698" loading="lazy" alt="Modelo de site para clínica de estética"></div><h3>Clínica de estética</h3><p>Abra as camadas da pele e veja onde cada tratamento age.</p><b>Abrir modelo</b></a>
+    <a href="assets/modelos/marcenaria.html"><div class="janela"><div class="barra"><i></i><span></span></div><img src="assets/telas/3d-mini-marcenaria.webp" width="1100" height="698" loading="lazy" alt="Modelo de site para marcenaria"></div><h3>Marcenaria</h3><p>Monte a cozinha: largura, acabamento e portas abertas.</p><b>Abrir modelo</b></a>
+  </div>
+</div></section>
 
-    function runSimulation() {
-      const type = document.querySelector('input[name="sim_type"]:checked').value;
-      const scope = document.querySelector('input[name="sim_scope"]:checked').value;
+<style>
+.cm{background:var(--noite);color:#fff;padding-block:120px}
+.cm .lin{position:relative;height:6px;border-radius:3px;background:rgb(255 255 255/.16);margin:88px 0 40px}
+.cm .lin::before{content:"";position:absolute;inset:0;border-radius:3px;background:var(--ambar);transform-origin:0 50%;transform:scaleX(var(--v,1))}
+.cm .lin b{position:absolute;top:-19px;left:calc(var(--v,1)*(100% - 44px));width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffe3ac,#fbab18 45%,#c97a00);transform:rotate(calc(var(--v,1)*900deg))}
+.cm ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+.cm h3{font-size:28px;font-weight:800}
+.cm p{color:#c6d8ec;margin-top:10px;font-size:17px}
+@media(max-width:860px){.cm{padding-block:72px}.cm .w{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 20px}.cm h2{grid-column:1/-1;margin-bottom:40px}.cm .lin{width:6px;height:auto;margin:0 auto}.cm .lin::before{transform-origin:50% 0;transform:scaleY(var(--v,1))}.cm .lin b{left:-15px;width:36px;height:36px;top:calc(var(--v,1)*(100% - 36px))}.cm ol{grid-template-columns:minmax(0,1fr);gap:36px}}
+</style>
+<section class="cm" id="como"><div class="w">
+  <h2 class="g">Do problema ao ar</h2>
+  <div class="lin" data-v="linha" aria-hidden="true"><b></b></div>
+  <ol>
+    <li><h3>Conversa</h3><p>Você explica a rotina e o que atrapalha. Pode ser por mensagem, sem reunião.</p></li>
+    <li><h3>Orçamento</h3><p>Você recebe por escrito o que será feito, o prazo e o valor. Só começa se aprovar.</p></li>
+    <li><h3>Prévia</h3><p>Você vê as telas e testa antes de ficar pronto, enquanto ainda é fácil mudar.</p></li>
+    <li><h3>Entrega</h3><p>O projeto entra no ar e sua equipe aprende a usar. Os acessos ficam com você.</p></li>
+  </ol>
+</div></section>
 
-      const modules = [];
-      if (document.getElementById('chk_estoque').checked) modules.push("Controle de Estoque & Peças");
-      if (document.getElementById('chk_notificacoes').checked) modules.push("Alertas & Notificações do Sistema");
-      if (document.getElementById('chk_permissoes').checked) modules.push("Perfis de Usuários & Permissões");
-      if (document.getElementById('chk_relatorios').checked) modules.push("Relatórios & Exportação PDF/Excel");
+<style>
+.or{background:var(--ceu);padding-block:96px}
+.or .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:64px;align-items:start}
+.or .l p{margin-top:18px;font-size:18px;color:#2b425b}
+.or .l b{display:block;margin-top:26px;font-size:26px;letter-spacing:-.01em}
+.or form{background:#fff;border-radius:26px;padding:40px;display:grid;gap:26px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+legend,.or label.t{padding:0;margin-bottom:12px;font-weight:700;display:block}
+.op{position:relative}
+.op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.op span{display:flex;align-items:center;min-height:46px;padding:8px 18px;border:1.5px solid #8ba4bf;border-radius:12px;font-weight:600;font-size:16px}
+.op input:checked+span{background:var(--azul);border-color:var(--azul);color:#fff}
+.op input:focus-visible+span{outline:3px solid var(--ambar);outline-offset:2px}
+.or textarea,.or input[type=text]{width:100%;padding:14px 16px;border:1.5px solid #8ba4bf;border-radius:12px;font:17px/1.5 Jakarta,sans-serif;color:var(--tinta);background:#fff}
+.or textarea{min-height:130px;resize:vertical}
+.or .av{font-size:15px;color:var(--cinza)}
+@media(max-width:860px){.or{padding-block:64px}.or .w{grid-template-columns:minmax(0,1fr);gap:36px}.or form{padding:26px 20px}}
+</style>
+<section class="or" id="orcamento"><div class="w">
+  <div class="l"><h2 class="g" style="font-size:clamp(36px,4.6vw,62px)">Conte o que você precisa</h2><p>Todo projeto é orçado conforme o caso. Preencha o básico e a mensagem abre pronta no seu WhatsApp, para você revisar e enviar.</p><b id="num"></b><p style="margin-top:6px">Jaraguá do Sul, SC. Atendimento online para todo o Brasil.</p></div>
+  <form id="f">
+    <fieldset><legend>O que você quer criar?</legend>
+      <label class="op"><input type="radio" name="t" id="t1" value="um site" checked><span>Site</span></label>
+      <label class="op"><input type="radio" name="t" id="t2" value="um sistema sob medida"><span>Sistema</span></label>
+      <label class="op"><input type="radio" name="t" id="t3" value="uma ferramenta para a rotina"><span>Ferramenta para a rotina</span></label>
+      <label class="op"><input type="radio" name="t" id="t4" value="um painel ou monitoramento"><span>Painel</span></label>
+      <label class="op"><input type="radio" name="t" id="t5" value="algo que ainda não sei definir"><span>Ainda não sei</span></label>
+    </fieldset>
+    <div><label class="t" for="d">Qual problema você quer resolver?</label><textarea id="d" placeholder="Ex.: anoto os pedidos no caderno e perco tempo passando para a planilha."></textarea></div>
+    <div><label class="t" for="n">Seu nome ou o da empresa</label><input type="text" id="n" autocomplete="organization"></div>
+    <div><button class="bt" type="submit">Continuar no WhatsApp</button><p class="av" id="av" role="status" style="margin-top:14px">Nada fica guardado neste site.</p></div>
+  </form>
+</div></section>
 
-      const modulesText = modules.length > 0 ? modules.join(", ") : "A definir no alinhamento";
+<style>
+.dv{padding-block:96px}
+.dv .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px}
+details{border-bottom:1px solid var(--linha)}
+summary{padding:20px 0;font-weight:700;font-size:19px;cursor:pointer}
+details p{padding:0 0 24px;color:#34495f;max-width:40em}
+footer{background:var(--noite);color:#c6d8ec;padding-block:48px}
+footer .w{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+footer img{width:230px}
+footer a{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer nav a{padding:10px 0}
+@media(max-width:860px){.dv{padding-block:64px}.dv .w{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section class="dv" id="duvidas"><div class="w">
+  <h2>Antes de pedir</h2>
+  <div>
+    <details open><summary>Quanto custa?</summary><p>Depende do que será feito, por isso cada projeto recebe um orçamento próprio. Você conta o problema, recebe o valor por escrito e decide sem compromisso.</p></details>
+    <details><summary>Quanto tempo leva?</summary><p>Um site simples fica pronto em poucos dias. Um sistema costuma ser entregue em partes, começando pelo que mais faz falta. O prazo vai escrito no orçamento.</p></details>
+    <details><summary>O projeto fica sendo meu?</summary><p>Sim. No projeto sob medida, o código, o domínio e os acessos ficam com a sua empresa.</p></details>
+    <details><summary>Vou pagar mensalidade?</summary><p>Para sites simples, não: você paga só a renovação do domínio. Sistemas podem precisar de servidor, e esse custo aparece no orçamento antes de começar.</p></details>
+    <details><summary>E se eu precisar mudar algo depois?</summary><p>É só chamar. A alteração é orçada à parte, com valor combinado antes.</p></details>
+  </div>
+</div></section>
+</main>
 
-      const msg = `Olá! Gostaria de conversar sobre um projeto com a NertySoft:\n\n- Tipo de Solução: ${type}\n- Complexidade/Porte: ${scope}\n- Recursos desejados: ${modulesText}\n\nGostaria de agendar um alinhamento para detalharmos os requisitos.`;
+<footer><div class="w">
+  <img src="assets/marca/nertysoft-escuro.svg" width="1301" height="360" alt="NertySoft, software sob medida">
+  <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#orcamento">Pedir orçamento</a><a href="https://soft.nerty.com.br/">Plataforma de gestão</a></nav>
+  <p>© 2026 NertySoft</p>
+</div></footer>
 
-      document.getElementById('btn-sim-whatsapp').href = `https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(msg)}`;
-      document.getElementById('btn-header-cta').href = `https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent("Olá! Gostaria de falar sobre um projeto de sistema sob medida com a NertySoft.")}`;
-    }
+<script>
+{
+/* ===== TROQUE AQUI: WhatsApp com 55 + DDD + número, só dígitos. Ex.: 5547999999999 ===== */
+const WHATSAPP = "5547991288861";
 
-    // Placeholder de mídia: some a foto quebrada e mostra o aviso
-    function mediaError(el) {
-      const slot = el.closest('.media-slot');
-      el.remove();
-      if (slot) slot.classList.add('is-empty');
-    }
+const $ = id => document.getElementById(id);
+// progresso de rolagem de cada bloco (0 entra, 1 chegou) e demonstrações só rodam na tela
+const calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll(".p1,.p2 article").forEach(e => e.dataset.v = "entra");
+if (!calmo) {
+  const vs = [...document.querySelectorAll("[data-v]")], pi = [...document.querySelectorAll(".pilha article")];
+  const anda = () => {
+    for (const e of vs) { const r = e.getBoundingClientRect(), f = e.dataset.v == "linha" ? (innerHeight * .8 - r.top) / (innerHeight * .5 + (r.height > 60 ? r.height * .5 : 0)) : (innerHeight - r.top) / (innerHeight * .75); e.style.setProperty("--v", Math.min(1, Math.max(0, f)).toFixed(3)); }
+    if (innerWidth > 900) pi.forEach((e, i) => { const n = pi[i + 1]; if (n) { const d = Math.min(1, Math.max(0, 1 - (n.getBoundingClientRect().top - e.getBoundingClientRect().top) / e.offsetHeight)); e.style.transform = `scale(${1 - d * .05})`; } });
+  };
+  let na = 0; const pede = () => na || (na = requestAnimationFrame(() => { na = 0; anda(); }));
+  addEventListener("scroll", pede, { passive: true }); addEventListener("resize", pede); anda();
+  if (matchMedia("(hover:hover)").matches) document.querySelectorAll(".md .janela").forEach(j => { const a = j.closest("a"); a.addEventListener("pointermove", e => { const r = j.getBoundingClientRect(); j.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left) / r.width - .5) * 14}deg) rotateX(${((e.clientY - r.top) / r.height - .5) * -12}deg) translateY(-6px)`; }); a.addEventListener("pointerleave", () => j.style.transform = ""); });
+}
+const vo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("vivo", e.isIntersecting)), { threshold: .2 });
+document.querySelectorAll(".demo").forEach(d => vo.observe(d));
 
-    // Lightbox de fotos
-    function openLightbox(src) {
-      const lb = document.getElementById('lightbox');
-      document.getElementById('lightbox-img').src = src;
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
-    function closeLightbox() {
-      const lb = document.getElementById('lightbox');
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
-      document.getElementById('lightbox-img').src = '';
-    }
-
-    // Modal de vídeo (só é exibido se o arquivo assets/cases/<slug>/video.mp4 existir)
-    function openVideoModal(slug) {
-      const modal = document.getElementById('video-modal');
-      const player = document.getElementById('video-modal-player');
-      player.src = `assets/cases/${slug}/video.mp4`;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      player.play().catch(() => {});
-    }
-    function closeVideoModal(e) {
-      if (e && e.target.id !== 'video-modal') return;
-      const modal = document.getElementById('video-modal');
-      const player = document.getElementById('video-modal-player');
-      player.pause();
-      player.removeAttribute('src');
-      player.load();
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // Revela o botão de "assistir vídeo" só quando o arquivo realmente existe
-    function checkCaseVideos() {
-      document.querySelectorAll('.media-slot[data-slug]').forEach(slot => {
-        const slug = slot.dataset.slug;
-        fetch(`assets/cases/${slug}/video.mp4`, { method: 'HEAD' })
-          .then(res => {
-            if (res.ok) {
-              const btn = document.getElementById(`video-btn-${slug}`);
-              if (btn) { btn.classList.remove('hidden'); btn.classList.add('flex'); }
-            }
-          })
-          .catch(() => {});
-      });
-    }
-
-    // Barra de progresso de rolagem
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = (scrollTop / docHeight) * 100;
-      document.getElementById('scroll-progress').style.width = scrollPercent + '%';
-    });
-
-    // Scroll reveal
-    const scrollObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('is-visible');
-      });
-    }, { root: null, threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    // Spotlight sutil nos cards
-    document.querySelectorAll('.glass-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-      });
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      runSimulation();
-      lucide.createIcons();
-      document.querySelectorAll('.scroll-reveal').forEach(el => scrollObserver.observe(el));
-      checkCaseVideos();
-    });
-  </script>
+const m = WHATSAPP.match(/^55(\d\d)(\d{4,5})(\d{4})$/);
+$("num").textContent = m ? `(${m[1]}) ${m[2]}-${m[3]}` : "WhatsApp: número a definir";
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = $("d").value.trim(), n = $("n").value.trim();
+  const msg = `Olá! ${n ? `Sou ${n}. ` : ""}Quero um orçamento para ${document.querySelector("[name=t]:checked").value}.${d ? `\n\nO problema: ${d}` : ""}`;
+  if (!m) { $("av").textContent = "Falta cadastrar o número. A mensagem ficaria assim: " + msg; return; }
+  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+});
+}
+</script>
+<script type="module" src="assets/v2/nerty.js"></script>
 </body>
 </html>
