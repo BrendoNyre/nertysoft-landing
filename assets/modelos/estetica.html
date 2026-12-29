@@ -7,8 +7,8 @@
 <meta name="description" content="Modelo de site para clínica de estética.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="../marca/simbolo.svg">
-<link rel="stylesheet" href="../v2/modelo.css">
-<script type="importmap">{"imports":{"three":"../v2/three.module.min.js"}}</script>
+<link rel="stylesheet" href="../v3/modelo.css">
+<script type="importmap">{"imports":{"three":"../v3/three.module.min.js"}}</script>
 <style>
 @font-face{font-family:'Ysabeau';src:url(../fontes/ysabeau-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
 :root{--titulo:'Ysabeau',sans-serif;--corpo:'Ysabeau',sans-serif;--tinta:#4a1838;--fundo:#fff7fa;--acao:#4a1838;--acaotxt:#fff;--foco:#3f7a32;--linha:#e2bccd;--raio:99px;--raiop:30px;--amb:#ffd6e1;--forte:#4a1838;--fortetxt:#fff}
@@ -38,12 +38,12 @@ body{font-size:20px;font-weight:450}h1,h2,h3{font-weight:600}h1{font-size:clamp(
 </main>
 <footer><div class="env"><p class="marca">Clínica Lúmina</p><p>Jaraguá do Sul, SC<br>Segunda a sexta, 8h às 18h</p><p>Site modelo feito pela<br><a href="../../index.html">NertySoft</a></p></div></footer>
 <div class="balao" id="balao" role="status" hidden></div>
-<script src="../v2/modelo.js"></script>
+<script src="../v3/modelo.js"></script>
 <script>
 {
 const TR=[["Age na superfície", "Remove cravos, oleosidade e células mortas. Indicada para manter a pele em dia."], ["Age na epiderme", "Renova a camada mais externa. Ajuda na textura e na uniformidade do tom."], ["Chega à derme", "Microperfurações estimulam a pele a produzir colágeno. Usado em marcas e textura."], ["Age na derme profunda", "Substância aplicada para estimular colágeno. O efeito aparece aos poucos."]],bs=[...document.querySelectorAll('.ops button')];const vai=i=>{bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));document.getElementById('eh').textContent=TR[i][0];document.getElementById('ep').textContent=TR[i][1];window.camada?.(i)};bs.forEach((b,i)=>b.onclick=()=>vai(i));vai(0);
 }
 </script>
-<script type="module" src="../v2/pele.js"></script>
+<script type="module" src="../v3/pele.js"></script>
 </body>
 </html>

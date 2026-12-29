@@ -17,9 +17,9 @@ No fim do `index.html`, preencha `const WHATSAPP` com 55 + DDD + número, só d�
 ## Pastas
 
 - `assets/marca`: logo NertySoft em SVG
-- `assets/v2`: cenas 3D (three.js 0.170, licença MIT). `nerty.js` é a janela da página inicial; `sala.js`, `pele.js` e `cozinha.js` são os modelos
+- `assets/v3`: cenas 3D (three.js 0.170, licença MIT). `nerty.js` é a janela da página inicial; `sala.js`, `pele.js` e `cozinha.js` são os modelos
 - `assets/telas`: telas reais dos sistemas, com dados de exemplo
 - `assets/modelos`: modelos de site com empresas fictícias
 - `assets/fontes`: Plus Jakarta Sans (licença OFL)
 
-Arquivos de `assets` ficam 6 meses em cache. Ao mudar um arquivo de `assets`, use um nome novo (ou crie a pasta `v3`).
+Arquivos de `assets` ficam 6 meses em cache. Ao mudar um arquivo de `assets`, use um nome novo (ou crie a pasta `v4`).

@@ -4,14 +4,26 @@ import { RoundedBoxGeometry as Caixa } from './RoundedBoxGeometry.js';
 const $ = s => document.querySelector(s), jornada = $('.jornada'), passos = [...document.querySelectorAll('.passo')];
 const p = palco($('#janela3d'), { fov: 30, env: .62 });
 const FUNDO = ['#cfe3f8', '#fbab18', '#1f6fc4', '#0e2a4e', '#cfe3f8'].map(cor);
-let q = 0, alvo = 0;
-const ler = () => { const b = jornada.getBoundingClientRect(), v = lim(-(b.top - 72) / (b.height - innerHeight + 72)) * 4, i = Math.min(3, Math.floor(v)); alvo = i + suave((v - i - .22) / .56); };
+const fixa = $('.fixa'), botoes = [...document.querySelectorAll('.trilho button')];
+// A rolagem só escolhe a etapa. A passagem entre etapas tem ritmo próprio: nunca para no meio nem pula depressa.
+let q = 0, alvo = 0, vel = 0, sobra = 0, marca = 0, sentido = 0;
+const curso = () => jornada.offsetHeight - fixa.offsetHeight;
+const ler = () => { const v = lim(-(jornada.getBoundingClientRect().top - 72) / curso()) * 4; if (Math.abs(scrollY - marca) > 24) { sentido = Math.sign(scrollY - marca); marca = scrollY; } if (sentido > 0) alvo = Math.max(alvo, Math.floor(v + .65)); if (sentido < 0) alvo = Math.min(alvo, Math.ceil(v - .65)); if (Math.abs(v - alvo) > .9) alvo = Math.round(v); sobra = lim(v - alvo, -.5, .5); };
+const VMAX = 1.55, MOLA = .26; // etapas por segundo e suavidade
+function andar(d) { // mola com velocidade máxima
+  if (calmo) { q = alvo; return; }
+  const w = 2 / MOLA, x = w * d, e = 1 / (1 + x + .48 * x * x + .235 * x * x * x), dif = lim(q - alvo, -VMAX * MOLA, VMAX * MOLA), al = q - dif, tmp = (vel + w * dif) * d;
+  vel = (vel - w * tmp) * e; q = al + (dif + tmp) * e; if (Math.abs(q - alvo) < .0008) { q = alvo; vel = 0; }
+}
+botoes.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: jornada.offsetTop - 72 + curso() * i / 4 + (i == 4 ? 0 : 2), behavior: calmo ? 'auto' : 'smooth' })));
+let fAnt = '', eAnt = -1;
 const cfundo = cor('#fff');
 function texto() {
   const i = Math.min(3, Math.floor(q)); cfundo.lerpColors(FUNDO[i], FUNDO[i + 1], q - i);
-  $('.fixa').style.background = '#' + cfundo.getHexString();
+  const f = '#' + cfundo.getHexString(); if (f != fAnt) fixa.style.background = fAnt = f;
   passos.forEach((e, j) => { const d = q - j, o = lim(1 - Math.abs(d) * 2.6); e.style.opacity = o; e.style.transform = `translateY(${d * -90}px)`; e.style.visibility = o ? 'visible' : 'hidden'; });
-  $('#trilho').style.transform = `translateY(${q * 34}px)`; $('.trilho').style.color = q > 1.5 && q < 3.6 ? '#fff' : '#0e2a4e';
+  $('#trilho').style.transform = `translateY(${q * 40}px)`; $('.trilho').style.color = q > 1.5 && q < 3.6 ? '#fff' : '#0e2a4e';
+  if (eAnt != alvo) { eAnt = alvo; botoes.forEach((b, k) => k == alvo ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); }
 }
 function forma(w, h, a, b) { const s = new T.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + a, y); s.lineTo(x - a, y); a && s.absarc(x - a, y - a, a, Math.PI / 2, 0, true); s.lineTo(x, -y + b); b && s.absarc(x - b, -y + b, b, 0, -Math.PI / 2, true); s.lineTo(-x + b, -y); b && s.absarc(-x + b, -y + b, b, -Math.PI / 2, -Math.PI, true); s.lineTo(-x, y - a); a && s.absarc(-x + a, y - a, a, Math.PI, Math.PI / 2, true); return s; }
 const chapa = (w, h, a, b, e) => new T.ExtrudeGeometry(forma(w - .04, h - .04, a, b), { depth: e, bevelSize: .02, bevelThickness: .02, bevelSegments: 4, curveSegments: 28 });
@@ -56,10 +68,10 @@ if (p) {
   let larga = true, esc = 1, ent = calmo ? 1 : 0, rx = 0, ry = 0, cx = 1.15, cy = -1.05;
   p.medir = () => { larga = p.w > 900; parede.material.opacity = larga ? .2 : .07; esc = larga ? Math.min(1.36, p.w / 1060) : Math.min(.98, p.w / 400 * .84); };
   p.quadro = (t, d) => {
-    ler(); q = segue(q, alvo, d, 7); texto();
+    ler(); if (p.voltou) { p.voltou = false; q = alvo; vel = 0; } andar(d); texto();
     ent = lim(ent + d / 1.5); const E = 1 - Math.pow(1 - ent, 4);
     const abre = lim(q) * lim((4 - q));
-    rx = segue(rx, mouse.y * .16, d, 4); ry = segue(ry, mouse.x * .26, d, 4);
+    rx = segue(rx, mouse.y * .16 - sobra * .1, d, 4); ry = segue(ry, mouse.x * .26 + sobra * .42, d, 4);
     const giro = [-.42, -.34, .4, -.38, -.42], i = Math.min(3, Math.floor(q));
     G.rotation.set(.1 + abre * .1 + rx - (larga ? 0 : .02), mix(giro[i], giro[i + 1], q - i) + ry + (1 - E) * -3.6, .02);
     G.position.set(larga ? Math.min(2.55, p.w / p.h * 1.5) : 0, (larga ? -.1 : 1.32) + Math.sin(t * .9) * .07, 0); G.scale.setScalar(esc * mix(.4, 1, E));

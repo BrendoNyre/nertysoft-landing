@@ -7,8 +7,8 @@
 <meta name="description" content="Modelo de site para empresa de ar-condicionado.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="../marca/simbolo.svg">
-<link rel="stylesheet" href="../v2/modelo.css">
-<script type="importmap">{"imports":{"three":"../v2/three.module.min.js"}}</script>
+<link rel="stylesheet" href="../v3/modelo.css">
+<script type="importmap">{"imports":{"three":"../v3/three.module.min.js"}}</script>
 <style>
 @font-face{font-family:'Familjen Grotesk';src:url(../fontes/familjen-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
 :root{--titulo:'Familjen Grotesk',sans-serif;--corpo:'Familjen Grotesk',sans-serif;--tinta:#0b2f4a;--fundo:#fff;--acao:#0b2f4a;--acaotxt:#fff;--foco:#e0651a;--linha:#bcd0dc;--raio:16px;--polegar:#0b2f4a;--trilho:linear-gradient(90deg,#f0702c,#f7cf7a 45%,#58b4e8);--amb:#ffb765;--forte:#ffb765;--fortetxt:#0b2f4a}
@@ -43,7 +43,7 @@
 </main>
 <footer><div class="env"><p class="marca">Brisa Norte Climatização</p><p>Jaraguá do Sul, SC<br>Segunda a sexta, 8h às 18h</p><p>Site modelo feito pela<br><a href="../../index.html">NertySoft</a></p></div></footer>
 <div class="balao" id="balao" role="status" hidden></div>
-<script src="../v2/modelo.js"></script>
+<script src="../v3/modelo.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),temp=$('temp'),H=document.documentElement.style,mx=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t))+')';
@@ -51,6 +51,6 @@ const sala=()=>{const k=temp.value/12,g=Math.round(34-temp.value);H.setProperty(
 let msg='',at=0,raf=0;const btu=()=>{const m=+$('m2').value,p=+$('pes').value,s=$('solb').checked,c=m*(s?800:600)+(p-1)*600,l=[9000,12000,18000,24000,30000,36000,48000,60000],a=l.find(x=>x>=c)||60000;$('vm2').textContent=m+' m²';$('vpes').textContent=p;$('calc').textContent='Estimativa de '+c.toLocaleString('pt-BR')+' por hora, confirmada na visita.';cancelAnimationFrame(raf);const anda=()=>{at=Math.abs(a-at)<60||matchMedia('(prefers-reduced-motion:reduce)').matches?a:at+(a-at)*.2;$('btus').textContent=Math.round(at).toLocaleString('pt-BR');if(at!=a)raf=requestAnimationFrame(anda)};anda();msg='Olá! Vim pelo site. Meu ambiente tem '+m+' m², '+p+(p>1?' pessoas':' pessoa')+(s?' e pega sol à tarde':'')+'. Quero o preço de um aparelho de '+a.toLocaleString('pt-BR')+' BTUs instalado.'};['m2','pes','solb'].forEach(i=>$(i).oninput=btu);btu();$('btubt').onclick=()=>zap(msg);
 }
 </script>
-<script type="module" src="../v2/sala.js"></script>
+<script type="module" src="../v3/sala.js"></script>
 </body>
 </html>

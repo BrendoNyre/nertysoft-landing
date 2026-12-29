@@ -7,8 +7,8 @@
 <meta name="description" content="Modelo de site para marcenaria.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="../marca/simbolo.svg">
-<link rel="stylesheet" href="../v2/modelo.css">
-<script type="importmap">{"imports":{"three":"../v2/three.module.min.js"}}</script>
+<link rel="stylesheet" href="../v3/modelo.css">
+<script type="importmap">{"imports":{"three":"../v3/three.module.min.js"}}</script>
 <style>
 @font-face{font-family:'Besley';src:url(../fontes/besley-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}@font-face{font-family:'Instrument Sans';src:url(../fontes/instrument-sans-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
 :root{--titulo:'Besley',serif;--corpo:'Instrument Sans',sans-serif;--tinta:#12352c;--fundo:#f3f7f5;--acao:#f2c230;--acaotxt:#12352c;--foco:#1c5fc4;--linha:#a9c0b8;--raio:6px;--raiop:10px;--polegar:#1c5fc4;--trilho:#a9c0b8;--amb:#ebf3e8;--forte:#12352c;--fortetxt:#fff}
@@ -47,7 +47,7 @@ h1{font-size:clamp(42px,5.6vw,84px)}h3{font-weight:700}
 </main>
 <footer><div class="env"><p class="marca">Marcenaria Prumo</p><p>Jaraguá do Sul, SC<br>Segunda a sexta, 8h às 18h</p><p>Site modelo feito pela<br><a href="../../index.html">NertySoft</a></p></div></footer>
 <div class="balao" id="balao" role="status" hidden></div>
-<script src="../v2/modelo.js"></script>
+<script src="../v3/modelo.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),bs=[...document.querySelectorAll('.cores button')],N=['Freijó','Nogueira','Carvalho claro','Verde sálvia'];let ac=0;const met=()=>($('larg').value/100).toFixed(2).replace('.',',')+' m';
@@ -55,6 +55,6 @@ const vai=()=>{$('vl').textContent=$('cota').textContent=met();const p=window.pr
 $('abre').onclick=e=>{const p=window.projeto;if(!p)return;p.aberta=!p.aberta;e.target.textContent=p.aberta?'Fechar portas':'Abrir portas';e.target.setAttribute('aria-pressed',p.aberta)};$('proj').onclick=()=>zap('Olá! Vim pelo site. Quero o preço de uma cozinha de '+met()+' de largura, acabamento '+N[ac]+'.');vai();addEventListener('load',vai);
 }
 </script>
-<script type="module" src="../v2/cozinha.js"></script>
+<script type="module" src="../v3/cozinha.js"></script>
 </body>
 </html>
