@@ -17,9 +17,18 @@ No fim do `index.html`, preencha `const WHATSAPP` com 55 + DDD + número, só d�
 ## Pastas
 
 - `assets/marca`: logo NertySoft em SVG
-- `assets/v3`: cenas 3D (three.js 0.170, licença MIT). `nerty.js` é a janela da página inicial; `sala.js`, `pele.js` e `cozinha.js` são os modelos
-- `assets/telas`: telas reais dos sistemas, com dados de exemplo
-- `assets/modelos`: modelos de site com empresas fictícias
-- `assets/fontes`: Plus Jakarta Sans (licença OFL)
+- `assets/v3`: three.js 0.170 (licença MIT) e peças 3D comuns
+- `assets/v4/agente.js`: conversa de exemplo do atendimento
+- `assets/v5`: estilo e script dos modelos; `foto3d.js` dá profundidade às fotos (usa o arquivo `-prof.webp` de cada uma), `cozinha.js` e `pele.js` são os desenhos 3D dentro dos modelos
+- `assets/fotos`: fotos do Unsplash, com licença livre para uso comercial. Trocar pelas fotos do cliente em cada site vendido
+- `assets/telas`: páginas inteiras dos modelos, em computador (`pc-`) e celular (`cel-`), usadas no carrossel
+- `assets/modelos`: seis modelos de site com empresas fictícias
+- `assets/fontes`: fontes com licença OFL
 
-Arquivos de `assets` ficam 6 meses em cache. Ao mudar um arquivo de `assets`, use um nome novo (ou crie a pasta `v4`).
+Arquivos de `assets` ficam 6 meses em cache. Ao mudar um arquivo de `assets`, use um nome novo (ou crie uma pasta nova, como `v7`).
+
+## Página inicial (versão 6)
+- Estilo em `assets/v6/inicio.css`; abertura em `assets/v6/abertura.js`; carrossel em `assets/v6/carrossel.js`.
+- Os quadros da abertura ficam em `assets/abertura` (`p-*` para computador, `c-*` para celular).
+- As cenas 3D foram feitas no Blender. Os arquivos para gerar de novo estão em `fontes-3d` e não precisam ir para o servidor.
+- As demonstrações da seção "Funções" ficam em `assets/v6/funcoes.js`.
