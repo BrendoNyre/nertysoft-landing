@@ -5,8 +5,8 @@ const pulsa = () => { fio.classList.remove('vai'); void fio.offsetWidth; fio.cla
 const vazio = t => D.innerHTML = `<p class="vz">${t}</p>`;
 const marca = (g, b) => [...g.querySelectorAll('button')].forEach(x => x.setAttribute('aria-pressed', x === b));
 const chega = async (eu, html, feitos = []) => { pulsa(); await esp(420); if (eu !== vez) return; D.innerHTML = html + '<ul class="tk"></ul>'; for (const t of feitos) { await esp(480); if (eu !== vez) return; const l = document.createElement('li'); l.textContent = t; D.lastElementChild.append(l); } };
-// de onde a função parte na frase do orçamento
-const ACAO = { orcar: 0, agenda: 2, pedido: 5, etapas: 6, rotina: 3 };
+// o que fica marcado no pedido de orçamento
+const ACAO = { orcar: 'calcular orçamento', agenda: 'marcar horário', pedido: 'receber pedidos', etapas: 'mostrar o andamento do serviço', rotina: 'avisar a minha equipe' };
 const F = {
   orcar(eu) {
     let tipo = 'Pintura simples', k = 24;
@@ -48,5 +48,5 @@ const F = {
 };
 const abre = b => { marca($('fl'), b); b.scrollIntoView && innerWidth < 1181 && $('fl').scrollTo({ left: b.offsetLeft - 22, behavior: 'smooth' }); F[b.dataset.f](++vez); };
 $('fl').querySelectorAll('button').forEach(b => b.onclick = () => abre(b)); F.orcar(++vez);
-$('fq').addEventListener('click', () => window.escolheAcao?.(ACAO[$('fl').querySelector('[aria-pressed=true]').dataset.f]));
+$('fq').addEventListener('click', () => window.marcaPedido?.('um site', ACAO[$('fl').querySelector('[aria-pressed=true]').dataset.f]));
 }

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#07142a">
 <link rel="icon" type="image/svg+xml" href="assets/marca/simbolo.svg">
 <link rel="preload" as="image" href="assets/abertura/p-000.webp" media="(min-width:821px)"><link rel="preload" as="image" href="assets/abertura/c-000.webp" media="(max-width:820px)">
-<link rel="stylesheet" href="assets/v6/inicio.css">
+<link rel="stylesheet" href="assets/v7/inicio.css">
 </head>
 <body>
 <header class="cab" id="cab"><nav class="env" aria-label="Principal"><a class="marca" href="#topo" aria-label="NertySoft, início"><img src="assets/marca/nertysoft-escuro-sem-frase.svg" width="1301" height="360" alt="NertySoft"></a><a href="#criamos">O que criamos</a><a href="#funcoes">Funções</a><a href="#modelos">Exemplos</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a class="bt" href="#orcamento">Pedir orçamento</a></nav></header>
@@ -23,7 +23,7 @@
 <section class="sec" id="criamos"><div class="env"><h2>O que criamos</h2>
 <div class="obras"><a class="ob gr" href="#modelos"><img src="assets/abertura/sites.webp" width="1600" height="1100" loading="lazy" alt="Uma busca por cozinha planejada leva à página de uma empresa aberta no celular"><div><h3>Sites</h3><p>Para quem pesquisa e ainda não conhece você. Com as suas fotos e as respostas que o seu cliente procura.</p></div></a>
 <a class="ob" href="#atendimento"><img src="assets/abertura/atendimento.webp" width="1200" height="900" loading="lazy" alt="Mensagens de uma conversa saindo da tela de um celular"><div><h3>Atendimento automático</h3><p>Responde no WhatsApp e marca horário enquanto você trabalha.</p></div></a>
-<a class="ob" href="#orcamento"><img src="assets/abertura/sistemas.webp" width="1200" height="900" loading="lazy" alt="Telas de agenda, ordens de serviço e estoque, uma atrás da outra"><div><h3>Sistemas sob medida</h3><p>Agenda, ordens de serviço, estoque, painéis e tarefas que se fazem sozinhas.</p></div></a></div></div></section>
+<a class="ob" href="#orcamento" data-quero="um sistema"><img src="assets/abertura/sistemas.webp" width="1200" height="900" loading="lazy" alt="Telas de agenda, ordens de serviço e estoque, uma atrás da outra"><div><h3>Sistemas sob medida</h3><p>Agenda, ordens de serviço, estoque, painéis e tarefas que se fazem sozinhas.</p></div></a></div></div></section>
 
 <section class="sec fn" id="funcoes"><div class="env"><div class="cabs"><h2>O cliente usa, e você recebe pronto</h2><p>Um site pode fazer parte do trabalho da sua empresa. Escolha uma função e experimente.</p></div>
 <div class="fun"><div class="fl" id="fl" role="group" aria-label="Escolha uma função"><button type="button" data-f="orcar" aria-pressed="true"><b>Orçamento na hora</b><span>O cliente informa a medida e vê uma faixa de preço com os seus números.</span></button><button type="button" data-f="agenda" aria-pressed="false"><b>Agenda online</b><span>Ele escolhe um horário livre. Você não troca dez mensagens para marcar.</span></button><button type="button" data-f="pedido" aria-pressed="false"><b>Catálogo com pedido</b><span>Ele monta o pedido, vê o total e envia. O estoque acompanha.</span></button><button type="button" data-f="etapas" aria-pressed="false"><b>Acompanhar o serviço</b><span>Você muda a etapa, e o cliente fica sabendo sem precisar perguntar.</span></button><button type="button" data-f="rotina" aria-pressed="false"><b>Tarefas automáticas</b><span>Um envio do cliente já cadastra, avisa a equipe e agenda o retorno.</span></button></div>
@@ -50,43 +50,22 @@
 <details name="d"><summary>Já tenho site. Dá para aproveitar?</summary><p>Dá. Usamos os textos, as fotos e o endereço que você já tem.</p></details>
 <details name="d"><summary>E se eu quiser mudar depois?</summary><p>É só chamar. A alteração é orçada à parte, com o valor combinado antes.</p></details></div></div></section>
 
-<section class="sec or" id="orcamento"><div class="env"><h2>Conte o que você precisa</h2><p class="frase">Tenho <input type="text" id="rm" maxlength="32" value="uma serralheria" aria-label="Seu ramo"> e queria que o cliente conseguisse <select id="ac" aria-label="O que o cliente faria no site"><option>saber um preço aproximado</option><option>ver meus trabalhos e escolher</option><option>marcar um horário</option><option>explicar o problema dele</option><option>tirar as dúvidas mais comuns</option><option>fazer o pedido completo</option><option>acompanhar o serviço dele</option></select> sem depender de mim.</p>
-<div class="resp" aria-live="polite"><p id="r1"></p><p id="r2"></p></div><button class="bt" type="button" id="ir">Mandar para a NertySoft</button><small>Troque as palavras sublinhadas. A mensagem abre no WhatsApp para você revisar antes de enviar.</small></div></section>
+<section class="sec or" id="orcamento"><div class="env"><div class="cabs"><h2>Peça o seu orçamento</h2><p>Marque o que você precisa. A mensagem se escreve sozinha, e a resposta vem pelo WhatsApp.</p></div>
+<form class="ped" id="ped"><div class="pc">
+<fieldset><legend>O que você quer criar?</legend><div class="mar"><label><input type="radio" name="tipo" value="um site"><span>Site</span></label><label><input type="radio" name="tipo" value="um atendimento automático"><span>Atendimento automático</span></label><label><input type="radio" name="tipo" value="um sistema"><span>Sistema</span></label><label><input type="radio" name="tipo" value=""><span>Ainda não sei</span></label></div></fieldset>
+<fieldset><legend>O que ele precisa fazer? <small>Marque quantos quiser</small></legend><div class="mar"><label><input type="checkbox" name="faz" value="mostrar meus trabalhos"><span>Mostrar meus trabalhos</span></label><label><input type="checkbox" name="faz" value="calcular orçamento"><span>Calcular orçamento</span></label><label><input type="checkbox" name="faz" value="marcar horário"><span>Marcar horário</span></label><label><input type="checkbox" name="faz" value="receber pedidos"><span>Receber pedidos</span></label><label><input type="checkbox" name="faz" value="mostrar o andamento do serviço"><span>Acompanhar o serviço</span></label><label><input type="checkbox" name="faz" value="avisar a minha equipe"><span>Avisar a equipe</span></label><label><input type="checkbox" name="faz" value="tirar dúvidas dos clientes"><span>Tirar dúvidas</span></label></div></fieldset>
+<div class="cps"><label>Nome da sua empresa <small>Opcional</small><input type="text" id="emp" maxlength="60" autocomplete="organization"></label><label>O que ela faz? <small>Opcional</small><input type="text" id="ram" maxlength="60" placeholder="Ex.: instala portões"></label></div>
+<label class="cpl">Quer contar mais alguma coisa? <small>Opcional</small><textarea id="mais" rows="3" maxlength="400"></textarea></label>
+</div>
+<div class="pm"><p>Sua mensagem</p><div class="bal" id="bal" aria-live="polite"></div><button class="bt" type="submit">Abrir no WhatsApp</button><small>Você revisa antes de enviar. Nada fica guardado neste site.</small><p class="dir">Prefere falar direto? <a id="dir" href="#orcamento" target="_blank" rel="noopener"></a></p></div></form></div></section>
 </main>
-<footer class="rod"><div class="env"><p>Atendimento online para todo o Brasil.</p><p id="num"></p><p>© 2027 NertySoft</p></div><div class="nome" id="nome" aria-hidden="true">nertysoft</div></footer>
+<footer class="rod" id="rod"><i class="luz" id="luz" aria-hidden="true"></i><div class="env ctt"><p>Atendimento online para todo o Brasil</p><p><a id="num" href="#orcamento" target="_blank" rel="noopener"></a></p></div><div class="nome" id="nome" aria-hidden="true"><span>NertySoft</span><span class="rf">NertySoft</span></div><p class="cr">© 2027 NertySoft</p></footer>
 <script src="assets/v5/base.js"></script>
-<script src="assets/v6/abertura.js"></script>
-<script src="assets/v6/carrossel.js"></script>
-<script src="assets/v6/funcoes.js"></script>
-<script>
-{
-/* ===== TROQUE AQUI: WhatsApp com 55 + DDD + número, só dígitos ===== */
-const WHATSAPP = "5547991288861";
-const m = WHATSAPP.match(/^55(\d\d)(\d{4,5})(\d{4})$/); $("num").textContent = m ? `WhatsApp (${m[1]}) ${m[2]}-${m[3]}` : "";
-const R = [
-  "Então a página pode fazer as duas ou três perguntas que você faz hoje e mostrar uma faixa de valor, com os seus números.",
-  "Então os trabalhos prontos vêm primeiro, separados por tipo. O cliente aponta o que gostou e manda junto com o pedido.",
-  "Então o site mostra os dias que você liberar. O cliente escolhe, e você confirma.",
-  "Então ele descreve o que aconteceu em uma frase, e você já sabe o que levar na visita.",
-  "Então juntamos as perguntas que você mais ouve e respondemos com as suas palavras.",
-  "Então ele escolhe os itens, vê o total e envia. O pedido chega para você já organizado.",
-  "Então ele abre uma página e vê em que etapa está. Você muda a etapa, e o aviso sai sozinho."];
-const tela = document.createElement("canvas").getContext("2d");
-const largura = e => { const c = getComputedStyle(e); tela.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; e.style.width = Math.max(90, tela.measureText(e.value).width * 1.01 + 10) + "px"; };
-const faz = () => {
-  const r = $("rm").value.trim() || "uma empresa";
-  $("r1").textContent = R[$("ac").selectedIndex];
-  $("r2").textContent = `Para ${r}, a gente começaria por aí. O resto do site existe para dar confiança até esse momento.`;
-  largura($("rm"));
-};
-$("rm").oninput = faz; $("rm").onfocus = e => e.target.select(); $("ac").onchange = faz; faz(); document.fonts?.ready.then(faz); addEventListener("resize", faz);
-$("ir").onclick = () => {
-  const t = `Olá! Tenho ${$("rm").value.trim() || "uma empresa"} e queria que o cliente conseguisse ${$("ac").value} pelo site. Como funciona o orçamento?`;
-  const a = document.createElement("a"); a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
-};
-window.escolheAcao = i => { $("ac").selectedIndex = i; faz(); };
-}
-</script>
+<script src="assets/v7/abertura.js"></script>
+<script src="assets/v7/carrossel.js"></script>
+<script src="assets/v7/funcoes.js"></script>
+<script src="assets/v7/pedido.js"></script>
+<script src="assets/v7/rodape.js"></script>
 <script src="assets/v4/agente.js"></script>
 </body>
 </html>

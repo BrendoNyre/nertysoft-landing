@@ -12,7 +12,7 @@ Abre em `http://localhost:8081`. Produção: `nertsoft.nerty.com.br`.
 
 ## Trocar o WhatsApp
 
-No fim do `index.html`, preencha `const WHATSAPP` com 55 + DDD + número, só dígitos.
+Em `assets/v7/pedido.js`, preencha `const WHATSAPP` com 55 + DDD + número, só dígitos.
 
 ## Pastas
 
@@ -25,10 +25,11 @@ No fim do `index.html`, preencha `const WHATSAPP` com 55 + DDD + número, só d�
 - `assets/modelos`: seis modelos de site com empresas fictícias
 - `assets/fontes`: fontes com licença OFL
 
-Arquivos de `assets` ficam 6 meses em cache. Ao mudar um arquivo de `assets`, use um nome novo (ou crie uma pasta nova, como `v7`).
+Arquivos de `assets` ficam 6 meses em cache. Ao mudar um arquivo de `assets`, use um nome novo (ou crie uma pasta nova, como `v8`).
 
-## Página inicial (versão 6)
-- Estilo em `assets/v6/inicio.css`; abertura em `assets/v6/abertura.js`; carrossel em `assets/v6/carrossel.js`.
+## Página inicial (versão 7)
+- Estilo em `assets/v7/inicio.css`; abertura em `assets/v7/abertura.js`; carrossel em `assets/v7/carrossel.js`.
 - Os quadros da abertura ficam em `assets/abertura` (`p-*` para computador, `c-*` para celular).
 - As cenas 3D foram feitas no Blender. Os arquivos para gerar de novo estão em `fontes-3d` e não precisam ir para o servidor.
-- As demonstrações da seção "Funções" ficam em `assets/v6/funcoes.js`.
+- As demonstrações da seção "Funções" ficam em `assets/v7/funcoes.js`.
+- O pedido de orçamento fica em `assets/v7/pedido.js` e o luz do rodapé em `assets/v7/rodape.js`.
